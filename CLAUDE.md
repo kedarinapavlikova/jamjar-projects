@@ -15,11 +15,18 @@ jamjar projects is Keddy's platform for **connecting her ideas with people**, an
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The live site. A self-contained bundle exported from the "jamjar website" Claude Design artifact. Fonts and images are packed inside. |
-| `README.md` | Public overview of the project. |
-| `CLAUDE.md` | This file. |
+| `index.html` | Home: hero, jam/jar strip, projects, featured writing, short hello. |
+| `about.html` | About Keddy: story, stats, career timeline, how she works, quotes, stages, off the clock. |
+| `jamjar.html` | What jamjar is: the name, the three values (joy, movement, realness), the jar test, what's in the jar. |
+| `work.html` | Work with me: offers, talks (`#talks`), contact form (`#contact`). |
+| `privacy.html` | Privacy policy. |
+| `assets/site.css` | All styles. Brand tokens live at the top. |
+| `assets/site.js` | Contact form enhancement + redirects old one-page links (`/#contact` etc.). |
+| `assets/fonts/` | Self-hosted Fraunces + Instrument Sans (latin). No Google Fonts requests. |
+| `assets/keddy-school-photo.webp` | The about photo. |
+| `favicon.svg` | The jar logo. |
 
-**Source of truth:** this repo. `index.html` started as an export from the "jamjar website" Claude Design artifact, but it has been edited since (talks, writing card, privacy fixes). **Never re-export from the artifact over `index.html`**; that would wipe those changes. Edit `index.html` directly: its page content lives in the JSON string inside `<script type="__bundler/template">`. Parse it, change only what you need, and re-serialize with `</` escaped as `<\u002F`.
+**Source of truth:** this repo. Plain static HTML, no build step. The site is no longer a Claude Design bundle; never re-export the old artifact over it. The header and footer repeat on every page: if you change one, change all five.
 
 ## Non-negotiables
 
@@ -36,7 +43,7 @@ jamjar projects is Keddy's platform for **connecting her ideas with people**, an
 - No frameworks, build tools, or new JS libraries without Keddy's OK.
 - Compress images before adding them (WebP or AVIF, under ~200 KB each).
 - Keep the total page weight as low as possible; flag it if `index.html` grows past ~1 MB.
-- No third-party scripts beyond Google Fonts and Web3Forms. YouTube talks embed via youtube-nocookie with `loading="lazy"`; keep it that way.
+- No third-party scripts beyond Web3Forms. Fonts are self-hosted. YouTube talks embed via youtube-nocookie with `loading="lazy"`; keep it that way.
 
 ### 🔒 Secure and private
 - Never commit secrets, API keys, tokens, or `.env` files. (The Web3Forms access key is public by design; that's fine.)
@@ -60,4 +67,7 @@ jamjar projects is Keddy's platform for **connecting her ideas with people**, an
 ## Known to-dos
 
 - [x] Privacy policy now says Netlify (was Vercel) and covers YouTube embeds.
+- [x] Split into 4 pages + privacy page; plain static HTML (Nov 2026).
+- [ ] Add `og-image.png` and `apple-touch-icon.png` (referenced, not yet in the repo).
+- [ ] Link the JAM Method barre site back to jamjar ("a jamjar project").
 - [x] Netlify is linked to this repo: every push to `main` deploys to jamjarprojects.netlify.app automatically. No build command; publishes the repo root.
