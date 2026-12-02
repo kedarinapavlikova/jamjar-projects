@@ -68,6 +68,6 @@ jamjar projects is Keddy's platform for **connecting her ideas with people**, an
 
 - [x] Privacy policy now says Netlify (was Vercel) and covers YouTube embeds.
 - [x] Split into 4 pages + privacy page; plain static HTML (Nov 2026).
-- [ ] Add `og-image.png` and `apple-touch-icon.png` (referenced, not yet in the repo).
+- [x] Added `og-image.png` (1200×630 link preview) and `apple-touch-icon.png` (Dec 2026).
 - [ ] Link the JAM Method barre site back to jamjar ("a jamjar project").
 - [x] Netlify is linked to this repo: every push to `main` deploys to jamjarprojects.netlify.app automatically. No build command; publishes the repo root.
