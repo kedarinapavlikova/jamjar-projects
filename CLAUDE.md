@@ -71,3 +71,4 @@ jamjar projects is Keddy's platform for **connecting her ideas with people**, an
 - [x] Added `og-image.png` (1200×630 link preview) and `apple-touch-icon.png` (Dec 2026).
 - [ ] Link the JAM Method barre site back to jamjar ("a jamjar project").
 - [x] Netlify is linked to this repo: every push to `main` deploys to jamjarprojects.netlify.app automatically. No build command; publishes the repo root.
+- [x] `treatlife/`: the treatlife recipe site (Dec 2026). Edit recipes in `tools/treatlife-recipes.json`, then run `node tools/build-treatlife.mjs` and commit the generated HTML. Live at jamjarprojects.netlify.app/treatlife/.
