@@ -73,7 +73,7 @@ const adSlot = name => `<div class="ad-slot" data-ad="${name}" hidden></div>`;
 function card(r, pre) {
   return `<article class="rcard c-${r.colour}">
 <a class="rcard-link" href="${pre}recipes/${r.slug}.html">
-<span class="rcard-emoji" aria-hidden="true">${r.emoji}</span>
+${r.image ? `<img class="rcard-img" src="${pre}assets/img/${r.image}.webp" alt="" width="400" height="400" loading="lazy">` : `<span class="rcard-emoji" aria-hidden="true">${r.emoji}</span>`}
 <h3 class="h3">${esc(r.title)}</h3>
 </a>
 <p class="rcard-blurb">${esc(r.blurb)}</p>
@@ -81,6 +81,17 @@ function card(r, pre) {
 </article>`;
 }
 
+
+const GALLERY = [
+  ['sourdough', 'A crusty sourdough loaf with a spiral score, cooling on a rack'],
+  ['strawberry-cream-pie', 'A graham crust cream pie ringed with sliced strawberries'],
+  ['sticky-pecan-buns', 'A pile of sticky pecan cinnamon buns'],
+  ['peach-blueberry-clafoutis', 'Peach and blueberry clafoutis dusted with icing sugar in a cast iron pan'],
+  ['orange-layer-cake', 'A naked layer cake stacked with dried orange slices'],
+  ['tomato-galette', 'A rustic tomato galette topped with fresh basil'],
+  ['chocolate-bundt', 'A bundt cake dripping with chocolate glaze on a pink plate'],
+  ['pineapple-birthday-cake', 'A pink first birthday cake with sprinkles and a gold pineapple topper'],
+];
 // ---------- home ----------
 const sections = CATS.map(([id, name]) => {
   const list = recipes.filter(r => r.category === id);
@@ -111,6 +122,13 @@ ${CATS.filter(([id]) => recipes.some(r => r.category === id)).map(([id, name]) =
 <div class="wrap" id="recipes">
 ${adSlot('home-top')}
 ${sections}
+<section class="gallery" aria-labelledby="gal-h">
+<h2 class="h2" id="gal-h">fresh out of my oven</h2>
+<p class="it lede">Recipes for these are on the way. Follow <a href="https://www.instagram.com/thetreatlife/" rel="noopener" target="_blank">@thetreatlife</a> to see them first.</p>
+<div class="gal-grid">
+${GALLERY.map(([f, alt]) => `<img src="assets/img/${f}.webp" alt="${esc(alt)}" width="400" height="400" loading="lazy">`).join('\n')}
+</div>
+</section>
 ${adSlot('home-bottom')}
 </div>`,
   ld: { '@context': 'https://schema.org', '@type': 'WebSite', name: 'the treatlife', url: SITE + '/' },
@@ -130,12 +148,15 @@ for (const r of recipes) {
     keywords: r.tags.join(', '),
   };
   const body = `<article class="wrap recipe">
-<header class="r-head c-${r.colour}">
+<header class="r-head c-${r.colour}${r.image ? ' has-img' : ''}">
+${r.image ? `<img class="r-img" src="../assets/img/${r.image}.webp" alt="${esc(r.alt || r.title)}" width="800" height="800">` : ''}
+<div class="r-head-text">
 <p class="chip"><a href="../index.html#${cat[0]}">${cat[1]}</a></p>
 <h1 class="h1-sm">${esc(r.title)}</h1>
 <p class="it lede">${esc(r.blurb)}</p>
 <p class="r-meta"><span><b>Makes</b> ${esc(r.yield)}</span><span><b>Prep</b> ${esc(r.prep)}</span><span><b>Cook</b> ${esc(r.cook)}</span><span><b>Heat</b> ${esc(r.temp)}</span></p>
 <p class="row noprint"><button class="btn" type="button" onclick="window.print()">print it</button></p>
+</div>
 </header>
 ${adSlot('recipe-top')}
 <div class="r-body">

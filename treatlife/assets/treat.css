@@ -83,3 +83,15 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
 
 @media print{.top,.foot,.noprint,.ad-slot{display:none!important}.r-head{padding:0;background:none}.r-body{grid-template-columns:1fr 1.6fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* photos */
+.rcard-img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:20px;display:block}
+.r-head.has-img{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:center}
+.r-head-text{display:flex;flex-direction:column;gap:16px}
+.r-img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:22px;display:block}
+@media (max-width:760px){.r-head.has-img{grid-template-columns:1fr}}
+.gallery{padding-top:72px}
+.gallery .lede{margin-bottom:24px}
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:600px){.gal-grid{grid-template-columns:repeat(2,1fr)}}
+.gal-grid img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:20px;display:block}
