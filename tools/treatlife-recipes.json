@@ -604,5 +604,878 @@
    "Bake 25 to 30 minutes, until the apples are fork tender and the top is golden."
   ],
   "credit": "Family recipe (thanks, Graham)"
+ },
+ {
+  "slug": "fruit-clafoutis",
+  "title": "peach + blueberry clafoutis",
+  "category": "pies-desserts",
+  "emoji": "🍑",
+  "colour": "butter",
+  "tags": [
+   "summer",
+   "brunch"
+  ],
+  "blurb": "Half custard, half pancake, all summer. Breakfast or dessert, nobody's judging.",
+  "note": "Cheater's crème fraîche on top: whip 1 cup cream with 1 tsp vanilla and 2 Tbsp sugar to stiff peaks, then whip in 3 Tbsp sour cream.",
+  "prep": "15 min",
+  "cook": "50 to 70 min",
+  "temp": "180°C / 350°F",
+  "ingredients": [
+   "3 eggs",
+   "1¼ cups milk",
+   "⅔ cup sugar, divided",
+   "½ cup flour",
+   "1 Tbsp vanilla paste or extract",
+   "Pinch of salt",
+   "3 cups fresh fruit (I love peaches + blueberries)",
+   "Butter, for the pan",
+   "Icing sugar, to finish"
+  ],
+  "method": [
+   "Heat the oven to 180°C / 350°F. Butter a cast iron pan or baking dish.",
+   "Whisk the eggs, milk, ⅓ cup sugar, flour, vanilla, and salt.",
+   "Pour in just enough batter to cover the bottom, about 5 mm (¼ inch). Bake 5 to 10 minutes, until barely set.",
+   "Scatter the fruit on top and sprinkle with the rest of the sugar.",
+   "Pour over the remaining batter. Bake 45 to 60 minutes, until puffed, set, and golden.",
+   "Cool a few minutes, dust with icing sugar, and serve warm or at room temp."
+  ],
+  "credit": "Adapted from Chef Anna Hunt's French Summer class",
+  "yield": "Serves 6",
+  "image": "peach-blueberry-clafoutis",
+  "alt": "Peach and blueberry clafoutis dusted with icing sugar in a cast iron pan"
+ },
+ {
+  "slug": "tomato-galette",
+  "title": "heirloom tomato galette",
+  "category": "dinners",
+  "emoji": "🍅",
+  "colour": "blush",
+  "tags": [
+   "summer",
+   "vegetarian"
+  ],
+  "blurb": "A rustic, buttery, show-off tart that's secretly easy. Messy edges are the point.",
+  "note": "",
+  "prep": "30 min, plus 1 hour chill",
+  "cook": "45 to 60 min",
+  "temp": "220°C / 425°F",
+  "ingredients": [
+   "Pastry: 1½ cups flour",
+   "Pastry: ½ cup plus 1 Tbsp cold butter, cubed",
+   "Pastry: 6 to 8 Tbsp cold water",
+   "Pastry: pinch of salt",
+   "1 egg, beaten",
+   "225 g (8 oz) goat cheese, marinated in olive oil, garlic, and herbs",
+   "2 large shallots, sliced",
+   "⅓ cup plus 2 Tbsp olive oil",
+   "1 bunch basil",
+   "Zest of 1 lemon",
+   "3 medium-large tomatoes, sliced",
+   "Salt and pepper",
+   "Balsamic glaze, to drizzle"
+  ],
+  "method": [
+   "Make the pastry: rub the butter into the flour and salt until pea-sized. Add water just until it holds. Wrap and chill at least 1 hour.",
+   "Heat the oven to 220°C / 425°F. Soften the shallots in 2 Tbsp olive oil.",
+   "Blend the basil, ⅓ cup olive oil, lemon zest, and a big pinch of salt.",
+   "Roll the pastry into a 3 mm (⅛ inch) round on parchment on a baking sheet.",
+   "Brush with egg and crumble the goat cheese in the middle.",
+   "Layer tomatoes, basil oil, and shallots, leaving a 5 to 8 cm (2 to 3 inch) border. Season.",
+   "Fold the edges up and over, leaving the centre open. Brush the pastry with egg.",
+   "Bake 45 to 60 minutes, until deep golden. Rest 5 minutes, then drizzle with balsamic."
+  ],
+  "credit": "Adapted from Chef Anna Hunt's French Summer class",
+  "yield": "Serves 4",
+  "image": "tomato-galette",
+  "alt": "A rustic tomato galette topped with fresh basil"
+ },
+ {
+  "slug": "chicken-marbella",
+  "title": "chicken marbella",
+  "category": "dinners",
+  "emoji": "🫒",
+  "colour": "teal",
+  "tags": [
+   "make ahead",
+   "dinner party"
+  ],
+  "blurb": "Sweet prunes, salty olives, zero effort on the day. Marinate tonight, look like a genius tomorrow.",
+  "note": "",
+  "prep": "15 min, plus overnight",
+  "cook": "40 to 60 min",
+  "temp": "165°C / 325°F",
+  "ingredients": [
+   "1.1 kg (2½ lb) chicken thighs and drumsticks",
+   "½ head garlic, minced",
+   "2 Tbsp dried oregano",
+   "¼ cup red wine vinegar",
+   "¼ cup olive oil",
+   "½ cup prunes",
+   "¼ cup pitted green olives",
+   "¼ cup capers, with a splash of their juice",
+   "2 bay leaves",
+   "½ cup brown sugar"
+  ],
+  "method": [
+   "The day before, mix everything except the brown sugar and marinate in the fridge overnight.",
+   "Heat the oven to 165°C / 325°F.",
+   "Spread the chicken and all the juices on a parchment-lined pan and sprinkle with brown sugar.",
+   "Bake 40 to 60 minutes, until the chicken hits 74°C / 165°F.",
+   "Rest, then serve hot or cold."
+  ],
+  "credit": "Adapted from Chef Anna Hunt's French Summer class",
+  "yield": "Serves 6"
+ },
+ {
+  "slug": "rustic-sourdough",
+  "title": "rustic sourdough",
+  "category": "breads",
+  "emoji": "🥖",
+  "colour": "butter",
+  "tags": [
+   "weekend project"
+  ],
+  "blurb": "The loaf that turned me into a person who talks about her starter at parties. Sorry in advance.",
+  "note": "Bake straight from the fridge for the best oven spring and an easier score.",
+  "prep": "30 min hands-on, plus 8 to 20 hours",
+  "cook": "50 to 60 min",
+  "temp": "260°C, then 230°C / 500°F, then 450°F",
+  "ingredients": [
+   "100 g active sourdough starter (leaven)",
+   "375 g water, divided (350 g + 25 g)",
+   "450 g white flour",
+   "50 g whole wheat flour",
+   "10 g salt"
+  ],
+  "method": [
+   "Feed your starter for 2 to 3 days first. It's ready when a spoonful floats in water.",
+   "Dissolve the salt in 25 g water. Set aside.",
+   "Stir the starter into 350 g water, then mix in both flours until shaggy. Cover and rest 30 minutes to 4 hours.",
+   "Pour in the salt water and squeeze it through the dough.",
+   "Stretch and fold: lift one side, fold it over, turn the bowl, repeat 4 times. Do this every 30 minutes, 6 times.",
+   "Let it rest 30 to 60 minutes, until slightly puffy.",
+   "Split in two, shape into loose rounds, and rest 20 to 30 minutes.",
+   "Shape each into a tight ball and set seam-up in floured, towel-lined bowls.",
+   "Proof 3 to 4 hours at room temp, or overnight in the fridge.",
+   "Heat the oven to 260°C / 500°F with a Dutch oven inside. Tip in a loaf, score the top, and cover.",
+   "Drop to 230°C / 450°F. Bake 30 minutes covered, then 30 to 40 uncovered, until deep brown.",
+   "Cool completely before slicing. Yes, completely."
+  ],
+  "credit": "From Keddy's Baking Bootcamp class",
+  "yield": "2 loaves",
+  "image": "sourdough",
+  "alt": "A crusty sourdough loaf with a spiral score, cooling on a rack"
+ },
+ {
+  "slug": "sour-cream-lemon-pie",
+  "title": "guppy's sour cream lemon pie",
+  "category": "pies-desserts",
+  "emoji": "🍋",
+  "colour": "butter",
+  "tags": [
+   "family classic",
+   "make ahead"
+  ],
+  "blurb": "My all-time favourite dessert. Grandma's recipe, clipped from Canadian Living in 1983. So easy.",
+  "note": "A graham crust works just as well as pastry. That's how I make it.",
+  "prep": "20 min, plus chilling",
+  "cook": "10 min",
+  "temp": "Stovetop",
+  "ingredients": [
+   "1 baked 9 inch pie shell or graham crust",
+   "1 cup sugar",
+   "3 Tbsp cornstarch",
+   "1 Tbsp flour",
+   "1 Tbsp grated lemon zest",
+   "⅓ cup fresh lemon juice",
+   "1 cup light cream",
+   "¼ cup butter",
+   "1 cup sour cream",
+   "Sliced strawberries, to top (optional)"
+  ],
+  "method": [
+   "In a pot over medium heat, whisk the sugar, cornstarch, flour, zest, lemon juice, and cream.",
+   "Bring slowly to a boil, whisking the whole time.",
+   "Add the butter and cook until thick and smooth. Cool.",
+   "Stir in the sour cream and pour into the crust.",
+   "Cover and chill until set. Top with strawberries if you're fancy."
+  ],
+  "credit": "Guppy's recipe, from Canadian Living (1983)",
+  "yield": "One 9 inch pie",
+  "image": "strawberry-cream-pie",
+  "alt": "A graham crust lemon cream pie ringed with sliced strawberries"
+ },
+ {
+  "slug": "walnut-slice",
+  "title": "walnut slice",
+  "category": "cookies-bars",
+  "emoji": "🌰",
+  "colour": "teal",
+  "tags": [
+   "family classic"
+  ],
+  "blurb": "My dad once said: \"Make me walnut slice and I'll like you forever.\" It works.",
+  "note": "",
+  "prep": "20 min",
+  "cook": "30 min",
+  "temp": "180°C / 350°F",
+  "ingredients": [
+   "Base: ½ cup butter or margarine",
+   "Base: 1 cup flour",
+   "2 eggs",
+   "½ cup shredded coconut",
+   "1½ cups brown sugar",
+   "2 Tbsp flour",
+   "¼ tsp baking powder",
+   "1 cup chopped walnuts",
+   "1 tsp vanilla",
+   "Pinch of salt",
+   "Icing: butter, icing sugar, and a splash of orange juice"
+  ],
+  "method": [
+   "Heat the oven to 180°C / 350°F.",
+   "Rub the butter into the flour until crumbly. Press into a 9 x 13 inch pan and bake 7 minutes. Cool.",
+   "Beat the eggs, then mix in everything else (save a few walnuts for the top).",
+   "Pour over the base and bake 20 to 25 minutes.",
+   "Ice while slightly warm and sprinkle on the extra walnuts."
+  ],
+  "credit": "Guppy's recipe",
+  "yield": "One 9 x 13 pan"
+ },
+ {
+  "slug": "caramel-pecan-squares",
+  "title": "caramel pecan chocolate squares",
+  "category": "cookies-bars",
+  "emoji": "🍫",
+  "colour": "blush",
+  "tags": [
+   "holiday",
+   "crowd pleaser"
+  ],
+  "blurb": "Shortbread, caramel, pecans, melty chocolate. The holiday tray disappears in this order.",
+  "note": "",
+  "prep": "15 min",
+  "cook": "20 min, plus cooling",
+  "temp": "180°C / 350°F",
+  "ingredients": [
+   "Base: 2 cups flour",
+   "Base: 1 cup packed brown sugar",
+   "Base: ½ cup butter",
+   "1 cup pecans",
+   "Caramel: ⅔ cup butter",
+   "Caramel: ½ cup brown sugar",
+   "1 cup semi-sweet chocolate chips"
+  ],
+  "method": [
+   "Heat the oven to 180°C / 350°F. Line a 9 x 13 inch pan with parchment.",
+   "Mix the flour and brown sugar, cut in the butter until fine, and press firmly into the pan. Scatter on the pecans.",
+   "Boil the caramel butter and sugar, stirring, for 1 minute once the whole surface bubbles. Pour over the pecans.",
+   "Bake 20 minutes, until the caramel bubbles all over.",
+   "Sprinkle on the chocolate chips, wait 2 minutes, then swirl with a toothpick.",
+   "Cool completely before lifting out and cutting into small squares."
+  ],
+  "credit": "Family recipe",
+  "yield": "One 9 x 13 pan"
+ },
+ {
+  "slug": "gingersnaps",
+  "title": "gingersnaps",
+  "category": "cookies-bars",
+  "emoji": "🫚",
+  "colour": "butter",
+  "tags": [
+   "holiday",
+   "family classic",
+   "makes a ton"
+  ],
+  "blurb": "A Pavlik family Christmas staple. Makes about 10 dozen, so share. Or don't.",
+  "note": "Make them bigger for a chewier cookie.",
+  "prep": "30 min",
+  "cook": "12 min per batch",
+  "temp": "165°C / 325°F",
+  "ingredients": [
+   "¾ cup butter, soft",
+   "2 cups sugar, plus extra for rolling",
+   "2 eggs, well beaten",
+   "½ cup molasses",
+   "2 tsp white vinegar",
+   "3¾ cups flour",
+   "1½ tsp baking soda",
+   "2 tsp ground ginger",
+   "1 tsp cinnamon",
+   "¼ tsp ground cloves",
+   "Pinch of salt"
+  ],
+  "method": [
+   "Heat the oven to 165°C / 325°F. Grease your cookie sheets.",
+   "Cream the butter and sugar. Stir in the eggs, molasses, and vinegar.",
+   "Sift in the flour, baking soda, spices, and salt. Mix.",
+   "Roll into 2 cm (¾ inch) balls and roll in sugar.",
+   "Bake about 12 minutes. They crinkle as they melt down.",
+   "Dust with icing sugar for extra drama."
+  ],
+  "credit": "Adapted from Joy of Cooking",
+  "yield": "About 10 dozen"
+ },
+ {
+  "slug": "oatmeal-chocolate-chip-cookies",
+  "title": "oatmeal chocolate chip cookies",
+  "category": "cookies-bars",
+  "emoji": "🍪",
+  "colour": "teal",
+  "tags": [
+   "family classic",
+   "kid-friendly"
+  ],
+  "blurb": "My favourite. Everyone else's too. Sometimes I go wild and add pecans AND coconut.",
+  "note": "Swap the chips for 1 cup raisins and 1 tsp cinnamon, or 1 cup coconut.",
+  "prep": "15 min",
+  "cook": "10 to 13 min",
+  "temp": "180°C / 350°F",
+  "ingredients": [
+   "½ cup butter, soft",
+   "½ cup white sugar",
+   "½ cup brown sugar (or all brown for chewier)",
+   "1 egg",
+   "1 tsp vanilla",
+   "1 Tbsp milk",
+   "1 cup flour",
+   "½ tsp baking soda",
+   "½ tsp baking powder",
+   "½ tsp salt",
+   "1 cup rolled oats",
+   "¾ cup chocolate chips (or more)"
+  ],
+  "method": [
+   "Heat the oven to 180°C / 350°F. Line a sheet with parchment.",
+   "Cream the butter and sugars. Beat in the egg, vanilla, and milk.",
+   "Sift in the flour, baking soda, baking powder, and salt. Stir in the oats and chips.",
+   "Scoop onto the sheet and bake 10 minutes for chewy, 12 to 13 for crispy. The tops should still look a little raw."
+  ],
+  "credit": "Adapted from Joy of Cooking",
+  "yield": "About 2 dozen"
+ },
+ {
+  "slug": "double-chocolate-cookies",
+  "title": "white chocolate double chocolate cookies",
+  "category": "cookies-bars",
+  "emoji": "🤎",
+  "colour": "blush",
+  "tags": [
+   "crowd pleaser"
+  ],
+  "blurb": "Chewy, fudgy, studded with white chocolate. Underbake them. Trust the process.",
+  "note": "",
+  "prep": "15 min",
+  "cook": "12 to 14 min",
+  "temp": "180°C / 350°F",
+  "ingredients": [
+   "¼ cup butter, soft",
+   "1 cup packed brown sugar",
+   "1 large egg",
+   "1 large egg white",
+   "3 Tbsp corn syrup",
+   "2 tsp vanilla",
+   "1½ cups flour",
+   "¼ cup cocoa",
+   "1 tsp baking soda",
+   "¼ tsp salt",
+   "1 cup white chocolate chunks (or half white, half milk)"
+  ],
+  "method": [
+   "Heat the oven to 180°C / 350°F. Line a sheet with parchment.",
+   "Cream the butter and sugar. Beat in the egg, egg white, corn syrup, and vanilla.",
+   "Mix the dry ingredients and stir in by hand. Fold in the chocolate.",
+   "Drop 5 cm (2 inches) apart and bake 12 to 14 minutes, until the edges set and the centres stay soft.",
+   "Cool on a rack."
+  ],
+  "credit": "Family recipe",
+  "yield": "1½ dozen"
+ },
+ {
+  "slug": "chewy-meringue-cookies",
+  "title": "chewy meringue cookies",
+  "category": "cookies-bars",
+  "emoji": "☁️",
+  "colour": "teal",
+  "tags": [
+   "can be gluten free"
+  ],
+  "blurb": "Crisp outside, chewy inside, brown sugar all the way through.",
+  "note": "Swap the flour for cornstarch to make them gluten free.",
+  "prep": "15 min",
+  "cook": "40 min",
+  "temp": "150°C / 300°F",
+  "ingredients": [
+   "3 large egg whites",
+   "¼ tsp cream of tartar",
+   "¼ tsp salt",
+   "1 cup packed brown sugar",
+   "3 Tbsp flour",
+   "½ cup mini chocolate chips",
+   "½ cup chopped pecans"
+  ],
+  "method": [
+   "Heat the oven to 150°C / 300°F. Line two sheets with parchment.",
+   "Beat the egg whites, cream of tartar, and salt to soft peaks in a clean bowl.",
+   "Add the brown sugar gradually and beat until stiff and glossy.",
+   "Sprinkle on the flour, chips, and pecans and gently fold in.",
+   "Drop big spoonfuls onto a sheet, 5 cm (2 inches) apart.",
+   "Bake 20 minutes, then turn off the oven and leave them in 20 minutes more.",
+   "Cool completely before peeling off the paper."
+  ],
+  "credit": "Family recipe",
+  "yield": "1½ dozen"
+ },
+ {
+  "slug": "chocolate-diablo-cookies",
+  "title": "chocolate diablo cookies",
+  "category": "cookies-bars",
+  "emoji": "🌶️",
+  "colour": "blush",
+  "tags": [
+   "spicy",
+   "road trip inspired"
+  ],
+  "blurb": "Inspired by a tiny Tofino food truck. Fudgy chocolate with a cayenne kick and a salty crunch.",
+  "note": "",
+  "prep": "15 min",
+  "cook": "11 min",
+  "temp": "190°C / 375°F",
+  "ingredients": [
+   "1½ cups flour, sifted",
+   "1 cup cocoa, sifted",
+   "1 tsp baking soda",
+   "1 tsp cinnamon",
+   "1 tsp cayenne (more if you're brave)",
+   "1 cup chocolate chunks (the bigger the better)",
+   "1 cup brown sugar",
+   "1 cup white sugar",
+   "½ cup canola oil",
+   "2 eggs",
+   "1 Tbsp vanilla",
+   "3 Tbsp freshly grated ginger",
+   "Flaky salt and sugar, to top"
+  ],
+  "method": [
+   "Heat the oven to 190°C / 375°F. Grease a cookie sheet.",
+   "Mix the flour, cocoa, baking soda, cinnamon, cayenne, and chocolate.",
+   "Whisk the sugars, oil, eggs, vanilla, and ginger.",
+   "Combine, then press fist-sized balls onto the sheet. Sprinkle with flaky salt and sugar.",
+   "Bake about 11 minutes, until they crack. Fudgy middles are the goal."
+  ],
+  "credit": "Inspired by Tacofino, Tofino BC",
+  "yield": "12 big cookies"
+ },
+ {
+  "slug": "no-bake-chocolate-coconut-cookies",
+  "title": "no-bake chocolate coconut cookies",
+  "category": "cookies-bars",
+  "emoji": "🥥",
+  "colour": "butter",
+  "tags": [
+   "no bake",
+   "kid-friendly"
+  ],
+  "blurb": "One pot, no oven, cookies in the time it takes to find the parchment.",
+  "note": "",
+  "prep": "10 min",
+  "cook": "2 hours to set",
+  "temp": "Stovetop",
+  "ingredients": [
+   "2 cups sugar",
+   "½ cup butter",
+   "½ cup milk",
+   "6 to 8 Tbsp cocoa",
+   "3 cups rolled oats",
+   "1 cup shredded coconut",
+   "1 tsp vanilla"
+  ],
+  "method": [
+   "Melt the sugar, butter, milk, and cocoa together over low heat.",
+   "Stir in the oats, coconut, and vanilla.",
+   "Drop spoonfuls onto parchment and let them set for a couple of hours."
+  ],
+  "credit": "Family recipe",
+  "yield": "About 3 dozen"
+ },
+ {
+  "slug": "drop-biscuits",
+  "title": "happy accident drop biscuits",
+  "category": "breads",
+  "emoji": "🧈",
+  "colour": "butter",
+  "tags": [
+   "no yeast",
+   "weeknight"
+  ],
+  "blurb": "I started making pancakes, had no eggs, and invented these. Best mistake ever.",
+  "note": "",
+  "prep": "10 min",
+  "cook": "15 to 20 min",
+  "temp": "180°C / 350°F",
+  "ingredients": [
+   "2 cups flour",
+   "½ cup icing sugar",
+   "4 tsp baking powder",
+   "1 tsp baking soda",
+   "Dash of salt",
+   "½ cup cold butter",
+   "½ cup sour cream",
+   "¾ to 1 cup milk",
+   "Optional: 1 cup grated cheese, chopped fruit, or herbs"
+  ],
+  "method": [
+   "Heat the oven to 180°C / 350°F. Line a sheet with parchment.",
+   "Mix the dry ingredients. Rub in the butter with flat palms to make flaky layers.",
+   "Stir in the sour cream and ¾ cup milk just until sticky and fluffy. Add more milk if needed.",
+   "Spoon onto the sheet, sprinkle with sugar, and bake until the tips turn golden."
+  ],
+  "credit": "Keddy original",
+  "yield": "About 12"
+ },
+ {
+  "slug": "sailboat-pancakes",
+  "title": "sailboat pancakes",
+  "category": "breads",
+  "emoji": "🥞",
+  "colour": "blush",
+  "tags": [
+   "breakfast",
+   "kid-friendly"
+  ],
+  "blurb": "I perfected these as assistant cook on a sailboat. About 300 pancakes later, they're bulletproof.",
+  "note": "No buttermilk? Add 1 tsp vinegar to the milk and wait 5 minutes.",
+  "prep": "10 min",
+  "cook": "15 min",
+  "temp": "Stovetop, medium",
+  "ingredients": [
+   "1 cup flour (or ½ cup flour + ½ cup wheat germ)",
+   "¼ cup icing sugar",
+   "4 tsp baking powder",
+   "1 tsp baking soda",
+   "½ tsp salt",
+   "1 egg",
+   "¼ cup oil or melted butter",
+   "1 cup milk or buttermilk",
+   "Optional: chocolate chips, nuts, cinnamon"
+  ],
+  "method": [
+   "Heat an oiled pan over medium.",
+   "Whisk the dry ingredients in one bowl and the wet in another.",
+   "Combine just until mixed.",
+   "Pour onto the pan, flip when bubbles pop, and cook until golden."
+  ],
+  "credit": "Keddy original",
+  "yield": "Serves 3 to 4"
+ },
+ {
+  "slug": "lemon-loaf",
+  "title": "glazed lemon loaf",
+  "category": "cakes-muffins",
+  "emoji": "🍋",
+  "colour": "butter",
+  "tags": [
+   "make ahead"
+  ],
+  "blurb": "Poke holes, pour hot lemon syrup, wait. The waiting is the hardest part.",
+  "note": "",
+  "prep": "15 min",
+  "cook": "45 to 50 min",
+  "temp": "180°C / 350°F",
+  "ingredients": [
+   "1½ cups flour",
+   "1 tsp salt",
+   "1 cup sugar",
+   "Zest of 1 lemon",
+   "1 Tbsp baking powder",
+   "½ cup whole milk",
+   "2 large eggs",
+   "½ cup butter, melted",
+   "Juice of 1 lemon",
+   "½ tsp vanilla",
+   "Glaze: juice of 1 lemon",
+   "Glaze: ¼ to ⅓ cup sugar"
+  ],
+  "method": [
+   "Heat the oven to 180°C / 350°F. Grease and flour a 9 x 5 inch loaf pan.",
+   "Whisk the flour, salt, sugar, zest, and baking powder.",
+   "Beat the eggs with the milk, butter, lemon juice, and vanilla. Stir into the dry mix just until combined.",
+   "Bake 45 to 50 minutes, until a toothpick comes out clean.",
+   "Meanwhile, heat the glaze ingredients until the sugar dissolves.",
+   "Poke holes all over the hot loaf (still in the pan) and slowly drizzle on the hot glaze.",
+   "Cool 20 minutes in the pan, then on a rack."
+  ],
+  "credit": "Family recipe",
+  "yield": "One 9 x 5 loaf"
+ },
+ {
+  "slug": "blueberry-muffins",
+  "title": "big blueberry muffins",
+  "category": "cakes-muffins",
+  "emoji": "🫐",
+  "colour": "teal",
+  "tags": [
+   "freezer friendly",
+   "brunch"
+  ],
+  "blurb": "Tall, lemony, bursting with berries. Toss in strawberries too if you've got them.",
+  "note": "",
+  "prep": "15 min",
+  "cook": "20 to 25 min",
+  "temp": "180°C / 350°F",
+  "ingredients": [
+   "3½ cups flour",
+   "1½ cups sugar",
+   "4½ tsp baking powder",
+   "1 tsp baking soda",
+   "1 tsp kosher salt",
+   "2 cups buttermilk",
+   "½ cup butter, melted and cooled",
+   "1½ tsp lemon zest",
+   "2 extra-large eggs, beaten",
+   "2 cups fresh blueberries"
+  ],
+  "method": [
+   "Heat the oven to 180°C / 350°F. Line muffin tins.",
+   "Sift the dry ingredients into a big bowl.",
+   "Mix the buttermilk, butter, zest, and eggs.",
+   "Pour the wet into the dry and mix with a fork just until blended. Fold in the berries.",
+   "Fill the cups almost to the top and bake 20 to 25 minutes, until golden."
+  ],
+  "credit": "Family recipe",
+  "yield": "About 16"
+ },
+ {
+  "slug": "lemon-pudding-cake",
+  "title": "lemon cake-top pudding",
+  "category": "pies-desserts",
+  "emoji": "🍋",
+  "colour": "blush",
+  "tags": [
+   "family classic"
+  ],
+  "blurb": "Magic: one batter bakes into fluffy cake on top and lemon pudding underneath.",
+  "note": "",
+  "prep": "20 min",
+  "cook": "50 min",
+  "temp": "165°C, then 180°C / 325°F, then 350°F",
+  "ingredients": [
+   "3 Tbsp butter, soft",
+   "¾ cup sugar",
+   "4 egg yolks",
+   "4 Tbsp flour",
+   "⅓ cup fresh lemon juice",
+   "2 tsp lemon zest",
+   "½ tsp salt",
+   "1 cup milk",
+   "4 egg whites"
+  ],
+  "method": [
+   "Heat the oven to 165°C / 325°F.",
+   "Cream the butter and sugar until fluffy. Beat in the yolks.",
+   "Mix in the flour, lemon juice, zest, and salt, then the milk.",
+   "Beat the egg whites until stiff and fold in.",
+   "Pour into a 9 x 5 inch dish set in a pan of hot water.",
+   "Bake 40 minutes, then turn up to 180°C / 350°F for about 10 minutes, until golden."
+  ],
+  "credit": "Linda's recipe",
+  "yield": "Serves 6"
+ },
+ {
+  "slug": "butterscotch-pie",
+  "title": "heavenly butterscotch pie",
+  "category": "pies-desserts",
+  "emoji": "🥧",
+  "colour": "butter",
+  "tags": [
+   "family classic"
+  ],
+  "blurb": "Straight from my friend's grandma's recipe box. The name says heavenly, and it's not lying.",
+  "note": "",
+  "prep": "25 min, plus chilling",
+  "cook": "20 min",
+  "temp": "Stovetop",
+  "ingredients": [
+   "1 baked 9 inch pie shell",
+   "¾ cup brown sugar",
+   "⅓ cup flour",
+   "¼ tsp salt",
+   "2 cups milk",
+   "3 egg yolks, beaten",
+   "3 Tbsp butter",
+   "1 tsp vanilla"
+  ],
+  "method": [
+   "In a pot, mix the brown sugar, flour, and salt. Gradually whisk in the milk.",
+   "Cook, stirring, until thick. Cover and cook 10 minutes more, stirring now and then.",
+   "Stir in the egg yolks and cook until it mounds on a spoon.",
+   "Off the heat, stir in the butter and vanilla. Cool.",
+   "Pour into the pie shell and chill until set."
+  ],
+  "credit": "From Bri's grandma",
+  "yield": "One 9 inch pie"
+ },
+ {
+  "slug": "cashew-chicken",
+  "title": "sweet + spicy cashew chicken",
+  "category": "dinners",
+  "emoji": "🥜",
+  "colour": "blush",
+  "tags": [
+   "weeknight"
+  ],
+  "blurb": "Better than takeout, on the table in 20 minutes. Two families swear it's theirs.",
+  "note": "",
+  "prep": "15 min",
+  "cook": "10 min",
+  "temp": "Stovetop, high",
+  "ingredients": [
+   "Sauce: ½ cup ketchup",
+   "Sauce: 4 tsp soy sauce",
+   "Sauce: 2 Tbsp Worcestershire",
+   "Sauce: 3 Tbsp sugar",
+   "Sauce: 1½ tsp sesame oil",
+   "Sauce: ½ cup chicken broth",
+   "Sauce: ½ tsp salt, pinch of cayenne",
+   "3 chicken breasts, cubed",
+   "2 Tbsp cornstarch, ½ tsp sugar, pinch of salt",
+   "¼ cup oil",
+   "2 to 3 Tbsp minced garlic",
+   "1 small onion, chopped",
+   "2 red peppers, chopped",
+   "2 carrots, thinly sliced",
+   "2 cups snow peas",
+   "1½ cups cashews"
+  ],
+  "method": [
+   "Whisk the sauce. Toss the chicken in the cornstarch, sugar, and salt.",
+   "Heat the oil in a wok over high. Stir-fry the chicken, onion, and garlic 1 to 2 minutes.",
+   "Add the peppers and carrots for 2 minutes more.",
+   "Add the snow peas and sauce and bring to a boil.",
+   "Toss in the cashews and serve with rice."
+  ],
+  "credit": "Family recipe",
+  "yield": "Serves 4"
+ },
+ {
+  "slug": "ginger-beef",
+  "title": "crispy ginger beef",
+  "category": "dinners",
+  "emoji": "🥢",
+  "colour": "teal",
+  "tags": [
+   "better than takeout"
+  ],
+  "blurb": "Just like takeout, but better. Fry the beef ahead and finish it in 5 minutes.",
+  "note": "",
+  "prep": "25 min",
+  "cook": "20 min",
+  "temp": "Stovetop",
+  "ingredients": [
+   "450 g (1 lb) flank or sirloin steak",
+   "2 eggs, beaten",
+   "¾ cup cornstarch + ½ cup water",
+   "Vegetable oil, for frying",
+   "⅔ cup shredded carrots",
+   "2 Tbsp chopped green onion",
+   "¼ cup finely chopped fresh ginger",
+   "4 garlic cloves, finely chopped",
+   "3 Tbsp soy sauce",
+   "2 Tbsp wine",
+   "2 Tbsp white vinegar",
+   "1 Tbsp sesame oil",
+   "½ cup sugar",
+   "Pinch of chili flakes"
+  ],
+  "method": [
+   "Slice the half-frozen steak thinly across the grain. Toss with the eggs, then with the cornstarch slurry.",
+   "Heat 2.5 cm (1 inch) of oil in a wok. Fry the beef in batches until crispy. Drain.",
+   "In 1 Tbsp oil, flash-fry the carrots, onion, ginger, and garlic.",
+   "Add the rest of the ingredients and bring to a boil.",
+   "Toss in the beef and serve with rice."
+  ],
+  "credit": "Family recipe",
+  "yield": "Serves 4"
+ },
+ {
+  "slug": "broccoli-salad",
+  "title": "broccoli crunch salad",
+  "category": "salads-sides",
+  "emoji": "🥦",
+  "colour": "teal",
+  "tags": [
+   "potluck",
+   "make ahead"
+  ],
+  "blurb": "The potluck salad people ask for. Bacon, grapes, sunflower seeds, creamy tangy dressing.",
+  "note": "",
+  "prep": "15 min",
+  "cook": "None",
+  "temp": "No cook",
+  "ingredients": [
+   "1 head broccoli, in small florets",
+   "4 slices bacon, cooked and crumbled",
+   "½ cup chopped red onion",
+   "½ cup grapes or raisins",
+   "¾ cup mayonnaise",
+   "2 Tbsp white vinegar",
+   "1½ Tbsp honey",
+   "¼ cup roasted sunflower seeds",
+   "Salt and pepper"
+  ],
+  "method": [
+   "Whisk the mayo, vinegar, honey, salt, and pepper.",
+   "Toss the broccoli, bacon, onion, and grapes in a big bowl.",
+   "Stir in the dressing, top with sunflower seeds, and serve."
+  ],
+  "credit": "Family recipe",
+  "yield": "Serves 6"
+ },
+ {
+  "slug": "phyllo-samosas",
+  "title": "baked phyllo samosas",
+  "category": "salads-sides",
+  "emoji": "🔺",
+  "colour": "butter",
+  "tags": [
+   "freezer friendly",
+   "party food"
+  ],
+  "blurb": "Crispy little triangles, baked not fried. Make a big batch and freeze them for parties.",
+  "note": "",
+  "prep": "1 hour",
+  "cook": "20 min",
+  "temp": "190°C / 375°F",
+  "ingredients": [
+   "1 cup finely diced potato",
+   "1 tsp oil",
+   "1 onion, finely chopped",
+   "2 tsp curry powder",
+   "2 tsp cumin",
+   "1 tsp turmeric",
+   "1 tsp garam masala",
+   "Salt and a pinch of cayenne",
+   "225 g (½ lb) lean ground beef",
+   "½ cup frozen peas",
+   "3 Tbsp beef broth",
+   "1 Tbsp currants",
+   "1 Tbsp lemon juice",
+   "2 tsp honey",
+   "9 sheets phyllo, thawed",
+   "¼ cup melted butter",
+   "Mango chutney, to serve"
+  ],
+  "method": [
+   "Boil the potatoes until just tender. Drain.",
+   "Soften the onion in oil, add the spices for 2 minutes, then brown the beef.",
+   "Stir in the potatoes, peas, broth, currants, lemon juice, and honey. Cool.",
+   "Brush a phyllo sheet with butter and cut into 4 strips (keep the rest under a damp towel).",
+   "Spoon 1 Tbsp filling at the bottom of each strip and fold up like a flag into triangles.",
+   "Brush with butter. Freeze now, or bake at 190°C / 375°F for 20 minutes, until golden.",
+   "Bake from frozen; no need to thaw."
+  ],
+  "credit": "Family recipe",
+  "yield": "36 samosas"
  }
 ]

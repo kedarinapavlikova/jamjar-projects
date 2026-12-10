@@ -11,9 +11,11 @@ const SITE = 'https://thetreatlife.netlify.app';
 
 const CATS = [
   ['cookies-bars', 'cookies + bars'],
-  ['cakes-muffins', 'cakes + muffins'],
+  ['cakes-muffins', 'cakes, loaves + muffins'],
+  ['pies-desserts', 'pies + desserts'],
   ['breads', 'breads'],
   ['dinners', 'dinners'],
+  ['salads-sides', 'salads, sides + snacks'],
   ['better-for-you', 'better-for-you treats'],
 ];
 
@@ -83,12 +85,8 @@ ${r.image ? `<img class="rcard-img" src="${pre}assets/img/${r.image}.webp" alt="
 
 
 const GALLERY = [
-  ['sourdough', 'A crusty sourdough loaf with a spiral score, cooling on a rack'],
-  ['strawberry-cream-pie', 'A graham crust cream pie ringed with sliced strawberries'],
   ['sticky-pecan-buns', 'A pile of sticky pecan cinnamon buns'],
-  ['peach-blueberry-clafoutis', 'Peach and blueberry clafoutis dusted with icing sugar in a cast iron pan'],
   ['orange-layer-cake', 'A naked layer cake stacked with dried orange slices'],
-  ['tomato-galette', 'A rustic tomato galette topped with fresh basil'],
   ['chocolate-bundt', 'A bundt cake dripping with chocolate glaze on a pink plate'],
   ['pineapple-birthday-cake', 'A pink first birthday cake with sprinkles and a gold pineapple topper'],
 ];
