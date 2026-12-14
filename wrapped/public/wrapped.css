@@ -156,3 +156,4 @@ input::placeholder{color:#6B5470}
   .phone{height:calc(100dvh - 150px)}
   .shelf{grid-template-columns:repeat(2,1fr)}
 }
+.slide .line.long{font-size:17px;line-height:1.45}

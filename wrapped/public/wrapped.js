@@ -6,30 +6,24 @@
 
   // ---------- Keds' year ----------
   const KEDS = [
-    { c: C.blush, kicker: "2026 wrapped", big: "keds' year in a jar", line: "Every thing I made this year went in the jar. Let's tip it out.", italic: "tap next to start" },
-    { c: C.butter, kicker: "january", stat: "0", big: "ai tools in my life", line: "I started 2026 on mat leave with a baby, a lot of coffee, and zero AI. Not one prompt." },
-    { c: C.teal, kicker: "may", big: "mat leave: complete", line: "Back to work as a Senior PM. New brain, new tools. I said hi to Claude, and we have not stopped talking since." },
-    { c: C.hot, kicker: "top artist", stat: "30+", big: "claude skills", line: "A whole library of skills: morning briefings, invoices, packing lists, session wraps. My ADHD brain finally has a co-pilot.", link: ["see the skills", "https://github.com/kedarinapavlikova/claude-skills"] },
-    { work: true, c: C.white, kicker: "the day job", stat: "12", big: "ai automations on autopilot", line: "Async standups, client health recaps, status decks, team newsletters, and one very loud time-log reminder. Plus 28 work skills for tickets, recaps, and kickoff decks." },
-    { c: C.butter, kicker: "first app", big: "giveitaway", line: "Free kids' clothes and gear, swapped between neighbours. It started with one box of hand-me-downs. Now outgrown stuff finds its next kid.", link: ["give or get", "https://giveitawayapp.com"] },
-    { c: C.teal, kicker: "for the littles", big: "pathwords", line: "Gentle word games for early readers, ages 4 and up. Spelling, but make it fun.", link: ["play", "https://pathwords.netlify.app/"] },
-    { c: C.lime, kicker: "the sequel", big: "pathwords +", line: "More games on the shelf, including readcards: flashcards for growing readers.", link: ["play readcards", "https://pathwords.netlify.app/readcards"] },
-    { c: C.pool, kicker: "on the beat", big: "jam method barre", line: "My barre method and teacher training: functional strength, longevity, and joy on the beat. I teach it, and now I train the teachers.", link: ["train with me", "https://sweatbarretraining.netlify.app/"] },
-    { c: C.blush, kicker: "the shelf", big: "jamjar projects", line: "One home for all of it: barre, kids' apps, recipes, AI tools, and honest writing. Joy, movement, realness.", link: ["visit jamjar", "https://jamjarprojects.netlify.app/"] },
-    { c: C.butter, kicker: "most replayed", stat: "39", big: "recipes on thetreatlife", line: "My old TreatYoSelf food column, reborn as a recipe site. Treats are a love language.", link: ["get baking", "https://jamjarprojects.netlify.app/treatlife/"] },
-    { c: C.hot, kicker: "small but mighty", big: "bravery jar", line: "A jar for brave moments, big and small. Because doing the scary thing deserves to be counted.", link: ["open the jar", "https://braveryjar.netlify.app/"] },
-    { c: C.teal, kicker: "the plot twist", big: "a wedding website", line: "Built in a single day. Same jar, fancier lid." },
+    { c: C.blush, kicker: "2026 wrapped", big: "keds' year in a jar", line: "Every thing I made this year went in the jar. Let's get a spatula in there and see what's inside!", italic: "tap next to start" },
+    { c: C.butter, kicker: "january", stat: "0", big: "ai tools in my life", line: "I started 2026 on mat leave with a baby, a lot of coffee, and zero AI. In fact, I stuck my nose up at it." },
+    { c: C.teal, kicker: "may", big: "mat leave: complete", line: "Back to work as a Senior PM. New brain, new tools. I changed my AI-ttitude and made fast friends with Claude; we have not stopped talking since. I have also not stopped caring about quality, ethics, and people first." },
+    { c: C.hot, kicker: "top artist", stat: "30+", big: "claude skills", line: "A whole library of skills: morning briefings, invoices, writing voice, packing lists, session wraps. My ADHD brain finally has a co-pilot.", link: ["see the skills", "https://github.com/kedarinapavlikova/claude-skills"] },
+    { c: C.white, kicker: "the day job", stat: "12", big: "ai automations on autopilot", line: "Async standups, client health recaps, status decks, team newsletters, and one very loud time-log reminder. Plus 28 work skills for tickets, recaps, and kickoff decks. And many more that lived a full life and retired." },
+    { c: C.butter, kicker: "first app", big: "giveitaway", line: "Free kids' clothes and gear, swapped between neighbours. It started with one box of hand-me-downs; now outgrown stuff finds its next kid. The passion project AI helped me make real.", link: ["give or get", "https://giveitawayapp.com"] },
+    { c: C.teal, kicker: "for the littles", big: "pathwords", line: "My daughter kept wanting to join my NYT word games, but they're too much for a 6 year old. So I made her one, for every early reader. Literacy learning, no ads, not addictive.", link: ["play", "https://pathwords.netlify.app/"] },
+    { c: C.lime, kicker: "the sequel", big: "pathwords +", line: "Even more games: readcards, crosspaths, and fourwords. My focus groups (i.e. my kids and their friends) give rave reviews so far.", link: ["play them all", "https://pathwords.netlify.app/"] },
+    { c: C.pool, kicker: "on the beat", big: "jam method barre", line: "I launched my barre teaching method and a teacher training guide for a live, onsite training: functional strength, longevity, and joy on the beat.", link: ["train with me", "https://sweatbarretraining.netlify.app/"] },
+    { c: C.blush, kicker: "the shelf", big: "jamjar projects", line: "One home for all of it: apps, barre, games, recipes, consulting, AI tools, and honest writing. Joy, movement, realness.", link: ["visit jamjar", "https://jamjarprojects.netlify.app/"] },
+    { c: C.butter, kicker: "most replayed", stat: "39", big: "recipes on thetreatlife", line: "My grandmas and mom share recipes and treats with me, and I want to keep the sharing going. Treats are a love language. (Still a work in progress!)", link: ["get baking", "https://jamjarprojects.netlify.app/treatlife/"] },
+    { c: C.hot, kicker: "small but mighty", big: "bravery jar", line: "Inspired by a kids' anxiety tool: a jar to log brave moments, big and small. Doing the scary thing deserves to be counted, and littles can SEE their brave things pile up." },
+    { c: C.teal, kicker: "the plot twist", big: "a wedding website", line: "Built in an afternoon with Claude and the Netlify MCP. You don't get to see this one. Mind ya business!" },
     { c: C.white, kicker: "by the numbers", big: "zero to shipped", list: [["AI tools in January", "0"], ["things shipped", "8"], ["weekly work automations", "12"], ["Claude skills", "30+"], ["recipes", "39"], ["em dashes used", "0"]] },
     { c: C.lime, kicker: "top genres", big: "my 2026 sound", rank: ["joy", "movement", "realness"], line: "Aura: bubblegum momentum." },
-    { c: C.blush, kicker: "your turn", big: "what's in your jar?", line: "Type a few moments from your year. AI wraps them into your own story, jamjar style.", cta: true, counter: true }
+    { c: C.blush, kicker: "the fine print", big: "messy counts too", line: "Not everything went in the jar shiny. Some of it went in sticky, late, or half-done. Love yourself through the whole beautiful, messy year." },
+    { c: C.butter, kicker: "your turn", big: "what's in your jar?", line: "Type a few moments from your year, add your stats, pick a vibe. AI wraps it all into your own story.", cta: true, counter: true }
   ];
-
-  const SHOW_WORK = false; // flip on once Keds approves the day-job wording
-  if (!SHOW_WORK) {
-    KEDS.splice(KEDS.findIndex((s) => s.work), 1);
-    const nums = KEDS.find((s) => s.list).list;
-    nums.splice(nums.findIndex(([k]) => k.startsWith("weekly work")), 1);
-  }
 
   // ---------- helpers ----------
   const $ = (s, el = document) => el.querySelector(s);
@@ -56,7 +50,7 @@
       s.list.forEach(([k, v]) => { const li = el("li"); li.append(el("span", null, k), el("b", null, v)); ul.append(li); });
       n.append(ul);
     }
-    if (s.line) n.append(el("p", "line", s.line));
+    if (s.line) n.append(el("p", s.line.length > 150 ? "line long" : "line", s.line));
     if (s.italic) n.append(el("p", "line it", s.italic));
     const actions = el("div", "actions");
     if (s.link) {
