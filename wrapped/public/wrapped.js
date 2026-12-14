@@ -38,11 +38,12 @@
   function renderSlide(s, i, total) {
     const n = el("div", "slide");
     n.style.setProperty("--c", s.c || C.blush);
+    if (s.t) n.style.setProperty("--t", s.t);
     n.setAttribute("role", "group");
     n.setAttribute("aria-roledescription", "card");
     n.setAttribute("aria-label", `${i + 1} of ${total}`);
     if (s.kicker) n.append(el("p", "kicker", s.kicker));
-    if (s.stat) n.append(el("p", "stat", s.stat));
+    if (s.stat) n.append(el("p", s.stat.length > 5 ? "stat stat-long" : "stat", s.stat));
     if (s.big) { const h = el("h2", "big", s.big); h.tabIndex = -1; n.append(h); }
     if (s.rank) { const ol = el("ol", "rank"); s.rank.forEach((r) => ol.append(el("li", null, r))); n.append(ol); }
     if (s.list) {
@@ -92,6 +93,7 @@
     idx = Math.max(0, Math.min(deck.length - 1, i));
     slidesEl.replaceChildren(renderSlide(deck[idx], idx, deck.length));
     const s = slidesEl.firstElementChild;
+    $("#phone").style.color = deck[idx].t || "";
     if (!reduce) s.classList.add("enter");
     [...barsEl.children].forEach((b, j) => { b.className = j < idx ? "done" : j === idx ? "now done" : ""; });
     const level = 56 - Math.round(((idx + 1) / deck.length) * 42);
@@ -123,21 +125,92 @@
     if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
   });
 
+  // ---------- vibes ----------
+  // [background, text] pairs for each vibe's cards. Every pair passes WCAG AA for body text.
+  const INK = "#2A1033";
+  const VIBES = {
+    classic: { name: "jamjar classic", emoji: "🫙", bg: "#FFD6E8", fx: null, cards: [[C.butter, INK], [C.teal, INK], [C.hot, INK], [C.lime, INK], [C.blush, INK], [C.white, INK]] },
+    elf: { name: "holiday elf", emoji: "🎄", bg: "#E4F3E8", fx: "snow", cards: [["#FFFFFF", "#1E4D2B"], ["#C8102E", "#FFFFFF"], ["#CDEBD5", "#1E4D2B"], ["#FFE8A3", "#5A1020"], ["#1E4D2B", "#FFFFFF"], ["#F8D7DA", "#5A1020"]] },
+    lawyer: { name: "pink power lawyer", emoji: "💅", bg: "#FFE4F1", fx: "confetti", cards: [["#FF8FC7", INK], ["#FFFFFF", "#B0175E"], ["#FFC6E2", INK], ["#B0175E", "#FFFFFF"], ["#FFD1EA", INK], ["#FFFFFF", INK]] },
+    goblin: { name: "rock goblin", emoji: "🎸", bg: "#121212", fx: "lightning", cards: [["#1C1C1C", "#F2F2F2"], ["#B6FF3B", "#121212"], ["#3A3A3A", "#FFFFFF"], ["#FFFFFF", "#121212"], ["#0F2A14", "#B6FF3B"], ["#2B2B2B", "#E6E6E6"]] },
+    lavender: { name: "lavender soul", emoji: "💜", bg: "#EFE9FB", fx: "swoosh", cards: [["#D9CCF5", "#2E1A47"], ["#5B3A29", "#FFFFFF"], ["#B9C4F5", "#1B2350"], ["#FFFFFF", "#5B3A29"], ["#E9E2FA", "#2E1A47"], ["#3C2A4D", "#FFFFFF"]] },
+    disco: { name: "disco sparkle", emoji: "🪩", bg: "#F9DCDC", fx: "sparkle", cards: [["#F7C9CF", INK], ["#E3E6EA", INK], ["#F4D98B", INK], ["#CFE8C9", "#173B1C"], ["#FFD2A8", INK], ["#2A1033", "#FFFFFF"]] }
+  };
+  let activeVibe = "classic";
+  function applyVibe(v) {
+    activeVibe = VIBES[v] ? v : "classic";
+    document.body.dataset.vibe = activeVibe;
+    document.body.style.background = activeVibe === "classic" ? "" : VIBES[activeVibe].bg;
+    fx.start(VIBES[activeVibe].fx);
+  }
+
   // ---------- AI result -> slides ----------
-  const PALETTE = [C.butter, C.teal, C.hot, C.lime, C.blush, C.butter, C.teal];
   const str = (v, max = 220) => (typeof v === "string" ? v.slice(0, max) : "");
 
   function jarToSlides(j) {
     const name = str(j.name, 40) || "friend";
-    const out = [{ c: C.blush, kicker: "2026 wrapped", big: str(j.headline, 80) || `${name}'s year in a jar`, line: `${name}, this is ${str(j.jar_name, 60) || "your jar"}. Let's tip it out.`, italic: j.word ? `one word: ${str(j.word, 30)}` : "tap next to start" }];
-    (Array.isArray(j.slides) ? j.slides.slice(0, 6) : []).forEach((s, i) =>
-      out.push({ c: PALETTE[i % PALETTE.length], kicker: str(s?.kicker, 40), big: str(s?.big, 80), line: str(s?.line, 240) }));
+    const V = VIBES[j.vibe] || VIBES.classic;
+    const card = (i) => ({ c: V.cards[i % V.cards.length][0], t: V.cards[i % V.cards.length][1] });
+    let k = 0;
+    const out = [{ ...card(4), kicker: "2026 wrapped", big: str(j.headline, 80) || `${name}'s year in a jar`, line: `${name}, this is ${str(j.jar_name, 60) || "your jar"}. Let's get a spatula in there.`, italic: j.word ? `one word: ${str(j.word, 30)}` : "tap next to start" }];
+    (Array.isArray(j.slides) ? j.slides.slice(0, 6) : []).forEach((s) =>
+      out.push({ ...card(k++), kicker: str(s?.kicker, 40), big: str(s?.big, 80), line: str(s?.line, 240) }));
+    (Array.isArray(j.stat_cards) ? j.stat_cards.slice(0, 6) : []).forEach((s) =>
+      out.push({ ...card(k++), kicker: "by the numbers", stat: str(s?.number, 12), big: str(s?.label, 80), line: str(s?.comment, 200) }));
     if (Array.isArray(j.top_three) && j.top_three.length)
-      out.push({ c: C.white, kicker: "top genres", big: "your 2026 sound", rank: j.top_three.slice(0, 3).map((t) => str(t, 40)), line: j.aura ? `Aura: ${str(j.aura, 40)}.` : "" });
-    if (j.silly_stat) out.push({ c: C.lime, kicker: "a very real stat", big: str(j.silly_stat, 120) });
-    out.push({ c: C.blush, kicker: "next jar", big: "2027, here we come", line: str(j.next_jar, 200), share: true });
+      out.push({ ...card(k++), kicker: "top genres", big: "your 2026 sound", rank: j.top_three.slice(0, 3).map((t) => str(t, 40)), line: j.aura ? `Aura: ${str(j.aura, 40)}.` : "" });
+    if (j.silly_stat) out.push({ ...card(k++), kicker: "a very real stat", big: str(j.silly_stat, 120) });
+    if (j.love_note?.big) out.push({ ...card(k++), kicker: "the fine print", big: str(j.love_note.big, 60), line: str(j.love_note.line, 240) });
+    out.push({ ...card(4), kicker: "next jar", big: "2027, here we come", line: str(j.next_jar, 200), share: true });
     return out;
   }
+
+  // ---------- effects (decorative; off for reduced motion) ----------
+  const fx = (() => {
+    const cv = document.getElementById("fx"), ctx = cv.getContext("2d");
+    let type = null, parts = [], raf = 0, t0 = 0, bolt = null;
+    const COLORS = { confetti: ["#FF8FC7", "#FFFFFF", "#B0175E", "#FFD1EA", "#F4D98B"], sparkle: ["#FFFFFF", "#F4D98B", "#E3E6EA", "#F7C9CF"], snow: ["#FFFFFF"], swoosh: ["#B9C4F5", "#D9CCF5", "#C9B6E4"] };
+    function size() { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); }
+    function seed() {
+      const n = type === "swoosh" ? 10 : type === "lightning" ? 0 : Math.min(70, Math.round(innerWidth / 18));
+      parts = Array.from({ length: n }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: 2 + Math.random() * (type === "swoosh" ? 40 : 4), vy: type === "swoosh" ? -0.15 - Math.random() * 0.2 : 0.4 + Math.random() * 1.2, vx: (Math.random() - 0.5) * 0.6, a: Math.random() * 6.28, c: (COLORS[type] || ["#fff"])[Math.floor(Math.random() * (COLORS[type] || ["#fff"]).length)] }));
+    }
+    function frame(t) {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      for (const p of parts) {
+        p.y += p.vy; p.x += p.vx + (type === "snow" ? Math.sin((t / 1000) + p.a) * 0.3 : 0); p.a += 0.05;
+        if (p.y > innerHeight + 50) { p.y = -20; p.x = Math.random() * innerWidth; }
+        if (p.y < -80) { p.y = innerHeight + 40; p.x = Math.random() * innerWidth; }
+        ctx.fillStyle = p.c;
+        if (type === "confetti") { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillRect(-p.r, -p.r / 2, p.r * 2.2, p.r); ctx.restore(); }
+        else if (type === "sparkle") { const s = p.r * (0.6 + 0.4 * Math.sin(p.a * 2)); ctx.globalAlpha = 0.85; ctx.beginPath(); ctx.moveTo(p.x, p.y - s * 2); ctx.lineTo(p.x + s * 0.5, p.y); ctx.lineTo(p.x, p.y + s * 2); ctx.lineTo(p.x - s * 0.5, p.y); ctx.fill(); ctx.beginPath(); ctx.moveTo(p.x - s * 2, p.y); ctx.lineTo(p.x, p.y + s * 0.5); ctx.lineTo(p.x + s * 2, p.y); ctx.lineTo(p.x, p.y - s * 0.5); ctx.fill(); ctx.globalAlpha = 1; }
+        else if (type === "swoosh") { ctx.globalAlpha = 0.16; ctx.beginPath(); ctx.ellipse(p.x, p.y, p.r * 1.8, p.r * 0.5, Math.sin(p.a / 8) * 0.6, 0, 6.28); ctx.fill(); ctx.globalAlpha = 1; }
+        else { ctx.globalAlpha = 0.9; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 0.7, 0, 6.28); ctx.fill(); ctx.globalAlpha = 1; }
+      }
+      if (type === "lightning") {
+        if (!bolt && t - t0 > 3500 + Math.random() * 2500) {
+          t0 = t; const x = Math.random() < 0.5 ? 20 + Math.random() * innerWidth * 0.2 : innerWidth * 0.8 + Math.random() * (innerWidth * 0.2 - 20);
+          const pts = [[x, 0]]; let y = 0, cx = x; while (y < innerHeight * 0.55) { y += 30 + Math.random() * 40; cx += (Math.random() - 0.5) * 60; pts.push([cx, y]); }
+          bolt = { pts, until: t + 220 };
+        }
+        if (bolt) {
+          ctx.strokeStyle = "#B6FF3B"; ctx.lineWidth = 4; ctx.shadowColor = "#B6FF3B"; ctx.shadowBlur = 18;
+          ctx.beginPath(); bolt.pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke(); ctx.shadowBlur = 0;
+          if (t > bolt.until) bolt = null;
+        }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    addEventListener("resize", () => { if (type) { size(); seed(); } });
+    return {
+      start(next) {
+        if (next === type) return;
+        cancelAnimationFrame(raf); type = reduce ? null : next; ctx.clearRect(0, 0, cv.width, cv.height);
+        cv.hidden = !type; if (!type) return;
+        size(); seed(); t0 = performance.now(); raf = requestAnimationFrame(frame);
+      }
+    };
+  })();
 
   // share link: the jar lives in the URL hash (no database, nothing stored)
   const b64e = (s) => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -239,6 +312,49 @@
     if (target) { target.value = b.textContent; target.focus(); }
   }));
 
+  // stats picker
+  const STAT_IDEAS = ["meltdowns I had", "times I pooped my pants", "meals I made from scratch", "times I rewatched my comfort show", "hugs I gave", "times I said no", "hours of revenge bedtime procrastination", "new places visited", "new artists I found", "songs I played on repeat", "new skills I learned", "side quests accomplished", "days I did the things even when they were hard", "times I left my comfort zone", "times I listened to my body", "times I showed up for a friend", "times I blew it (and recovered)"];
+  const statsEl = $("#stats"), picks = $("#stat-picks");
+  function syncStats() {
+    const n = statsEl.children.length;
+    $("#add-stat").hidden = n >= 6;
+    picks.querySelectorAll("button").forEach((b) => { const on = [...statsEl.querySelectorAll(".stat-label")].some((x) => x.value === b.dataset.label); b.setAttribute("aria-pressed", on); b.disabled = !on && n >= 6; });
+  }
+  function addStat(label = "") {
+    if (statsEl.children.length >= 6) return;
+    const li = el("li");
+    const lab = el("input", "stat-label"); lab.value = label; lab.maxLength = 80; lab.placeholder = "your stat"; lab.setAttribute("aria-label", "Stat name"); lab.autocomplete = "off";
+    const num = el("input", "stat-num"); num.inputMode = "numeric"; num.maxLength = 9; num.placeholder = "#"; num.setAttribute("aria-label", `How many: ${label || "your stat"}`); num.autocomplete = "off";
+    lab.addEventListener("input", () => { num.setAttribute("aria-label", `How many: ${lab.value || "your stat"}`); syncStats(); });
+    const rm = el("button", "rm", "×"); rm.type = "button"; rm.setAttribute("aria-label", `Remove stat ${label}`.trim());
+    rm.addEventListener("click", () => { li.remove(); syncStats(); });
+    li.append(lab, num, rm); statsEl.append(li); syncStats();
+    (label ? num : lab).focus();
+  }
+  STAT_IDEAS.forEach((label) => {
+    const b = el("button", "pick", label); b.type = "button"; b.dataset.label = label; b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", () => {
+      const row = [...statsEl.querySelectorAll(".stat-label")].find((x) => x.value === label);
+      if (row) { row.closest("li").remove(); syncStats(); } else addStat(label);
+    });
+    picks.append(b);
+  });
+  $("#add-stat").addEventListener("click", () => addStat(""));
+  syncStats();
+
+  // vibe picker
+  const vibesEl = $("#vibes");
+  Object.entries(VIBES).forEach(([key, v], i) => {
+    const id = `vibe-${key}`;
+    const input = el("input"); input.type = "radio"; input.name = "vibe"; input.value = key; input.id = id; if (i === 0) input.checked = true;
+    const label = el("label", "vibe"); label.htmlFor = id;
+    const sw = el("span", "swatch"); sw.setAttribute("aria-hidden", "true");
+    v.cards.slice(0, 3).forEach(([bg]) => { const d = el("span"); d.style.background = bg; sw.append(d); });
+    label.append(el("span", "vibe-emoji", v.emoji), el("span", "vibe-name", v.name), sw);
+    input.addEventListener("change", () => applyVibe(key));
+    vibesEl.append(input, label);
+  });
+
   const mine = new Set(JSON.parse(sessionStorage.getItem("mine") || "[]"));
   const cache = {};
   const LINES = ["putting your year in the jar…", "screwing the lid on tight…", "adding a little jam…", "counting the small wins too…", "almost ready to tip it out…"];
@@ -247,14 +363,18 @@
     err.textContent = "";
     const wins = [...winsEl.querySelectorAll("input")].map((x) => x.value.trim()).filter(Boolean);
     if (wins.length < 3) { err.textContent = "Add at least 3 moments to fill your jar."; winsEl.querySelector("input:placeholder-shown, input")?.focus(); return; }
-    const payload = { name: $("#f-name").value.trim(), word: $("#f-word").value.trim(), wins };
+    const stats = [...statsEl.children].map((li) => ({ label: $(".stat-label", li).value.trim(), value: $(".stat-num", li).value.trim().replace(/\s/g, "") })).filter((x) => x.label && x.value);
+    const bad = stats.find((x) => !/^[0-9][0-9,.]*\+?$/.test(x.value));
+    if (bad) { err.textContent = `Use a number for "${bad.label}" (like 12 or 300+).`; return; }
+    const vibe = (form.querySelector("input[name=vibe]:checked") || {}).value || "classic";
+    const payload = { name: $("#f-name").value.trim(), word: $("#f-word").value.trim(), wins, stats, vibe };
     go.disabled = true; form.hidden = true; loading.hidden = false;
     let li = 0; const ticker = setInterval(() => { $("#loading-line").textContent = LINES[++li % LINES.length]; }, 2200);
     try {
       const res = await fetch("/api/wrap", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data.error) throw new Error(res.status === 429 ? "Whoa, lots of jars at once. Wait a minute and try again." : data.error || "Something went sideways. Try again.");
-      const jar = { name: data.name, word: data.word, jar_name: data.jar_name, headline: data.headline, slides: data.slides, top_three: data.top_three, aura: data.aura, silly_stat: data.silly_stat, next_jar: data.next_jar };
+      const jar = { name: data.name, word: data.word, vibe: data.vibe, jar_name: data.jar_name, headline: data.headline, slides: data.slides, stat_cards: data.stat_cards, top_three: data.top_three, aura: data.aura, silly_stat: data.silly_stat, love_note: data.love_note, next_jar: data.next_jar };
       sharePayload = b64e(JSON.stringify(jar));
       if (data.slug) {
         mine.add(data.slug); sessionStorage.setItem("mine", JSON.stringify([...mine]));
@@ -280,6 +400,7 @@
     });
   }
   function showJar(jar) {
+    applyVibe(jar.vibe);
     loadDeck(jarToSlides(jar), "yours"); setView("deck");
     document.title = `${str(jar.name, 40) || "my"} 2026 wrapped · a year in a jar`;
     $(".big", slidesEl)?.focus({ preventScroll: true });
@@ -308,6 +429,8 @@
       } catch { /* fall through to Keds' deck */ }
     }
     document.title = "keds' 2026 wrapped · a year in a jar";
+    if (h === "#make") { applyVibe((form.querySelector("input[name=vibe]:checked") || {}).value); }
+    else applyVibe("classic");
     if (h === "#make") { setView("make"); $("#make-h").focus?.({ preventScroll: true }); return; }
     if (h === "#shelf") { setView("shelf"); $("#shelf-h").focus?.({ preventScroll: true }); renderShelf(); return; }
     if (deckKind !== "keds" || !slidesEl.childElementCount) loadDeck(KEDS, "keds");

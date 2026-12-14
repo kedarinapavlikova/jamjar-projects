@@ -88,16 +88,31 @@
           <p class="help" id="wins-help">One per line. Wins, firsts, survivals, all count. Keep it short.</p>
           <ol id="wins" class="wins"></ol>
           <button type="button" class="btn btn-ghost" id="add-win">+ add another moment</button>
+                  <div class="examples" aria-label="Need ideas? Tap to add one">
+            <span class="ex-label">Need ideas?</span>
+            <button type="button" class="ex">ran my first 5k</button>
+            <button type="button" class="ex">learned to say no</button>
+            <button type="button" class="ex">built a thing with AI</button>
+            <button type="button" class="ex">kept a plant alive</button>
+            <button type="button" class="ex">went back to work</button>
+          </div>
         </fieldset>
 
-        <div class="examples" aria-label="Need ideas? Tap to add one">
-          <span class="ex-label">Need ideas?</span>
-          <button type="button" class="ex">ran my first 5k</button>
-          <button type="button" class="ex">learned to say no</button>
-          <button type="button" class="ex">built a thing with AI</button>
-          <button type="button" class="ex">kept a plant alive</button>
-          <button type="button" class="ex">went back to work</button>
-        </div>
+        <fieldset class="field">
+          <legend>Add your stats <span class="opt">(optional, up to 6)</span></legend>
+          <p class="help">Tap a stat, then type your number. AI adds the commentary.</p>
+          <div class="stat-picks" id="stat-picks"></div>
+          <ol id="stats" class="stats"></ol>
+          <button type="button" class="btn btn-ghost" id="add-stat">+ write your own stat</button>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Pick your vibe</legend>
+          <p class="help">It changes your colours, effects, and how AI writes your story.</p>
+          <div class="vibes" id="vibes"></div>
+        </fieldset>
+
+
 
         <p class="error" id="form-error" role="alert"></p>
         <button class="btn btn-big" type="submit" id="go">fill my jar</button>
@@ -117,6 +132,7 @@
   <p class="fine">Privacy: no accounts, no cookies, no trackers. The jar maker sends your moments to an AI model to write your story. We store the finished story (not what you typed) so share links work; it goes on the public shelf only if you choose.</p>
 </footer>
 
+<canvas id="fx" aria-hidden="true"></canvas>
 <script src="wrapped.js" defer></script>
 </body>
 </html>
