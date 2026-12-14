@@ -217,7 +217,7 @@
   const b64d = (s) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)));
 
   async function copyShare(btn) {
-    const url = current.slug ? `${location.origin}/#j=${current.slug}` : `${location.origin}${location.pathname}#jar=${sharePayload}`;
+    const url = current.slug ? `${location.origin}/j/${current.slug}` : `${location.origin}${location.pathname}#jar=${sharePayload}`;
     try {
       if (navigator.share && matchMedia("(pointer:coarse)").matches) await navigator.share({ title: "my 2026 jar", url });
       else { await navigator.clipboard.writeText(url); btn.textContent = "copied!"; }
@@ -379,6 +379,7 @@
       if (data.slug) {
         mine.add(data.slug); sessionStorage.setItem("mine", JSON.stringify([...mine]));
         cache[data.slug] = { ...jar, slug: data.slug, on_shelf: false, hearts: 0 };
+        uploadOg(data.slug, jar);
         history.pushState(null, "", `#j=${data.slug}`);
       } else history.pushState(null, "", `#jar=${sharePayload}`);
       route();
@@ -388,6 +389,112 @@
       clearInterval(ticker); go.disabled = false; loading.hidden = true;
     }
   });
+
+  // ---------- images for socials (drawn in the browser, no libraries) ----------
+  const JAR_PATH = "M14 16h20c5 3 8 8 8 14v12c0 6-5 11-11 11H17C11 53 6 48 6 42V30c0-6 3-11 8-14z";
+  function wrapText(ctx, text, maxW) {
+    const words = String(text || "").split(/\s+/).filter(Boolean), lines = [];
+    let cur = "";
+    for (const w of words) { const t = cur ? `${cur} ${w}` : w; if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  function drawJar(ctx, x, y, scale, fills) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
+    const body = new Path2D(JAR_PATH);
+    ctx.fillStyle = "#2EC4C0"; ctx.beginPath(); ctx.roundRect(12, 3, 24, 9, 4.5); ctx.fill();
+    ctx.fillStyle = "#FFFFFF"; ctx.fill(body);
+    ctx.save(); ctx.clip(body);
+    ctx.fillStyle = fills[0]; ctx.fill(new Path2D("M7 30q6-4 12 0t12 0t10 0v30H7z"));
+    ctx.fillStyle = fills[1]; ctx.fill(new Path2D("M7 41q6-3 12 0t12 0t10 0v20H7z"));
+    ctx.restore();
+    ctx.strokeStyle = INK; ctx.lineWidth = 2.5; ctx.lineJoin = "round"; ctx.stroke(body);
+    ctx.restore();
+  }
+  async function fontsReady() {
+    await Promise.all(["900 80px Fraunces", "italic 600 40px Fraunces", "700 40px 'Instrument Sans'", "400 40px 'Instrument Sans'"].map((f) => document.fonts.load(f).catch(() => {})));
+  }
+  function pill(ctx, text, x, y, size) {
+    ctx.font = `700 ${size}px 'Instrument Sans', sans-serif`;
+    const t = text.toUpperCase(), w = ctx.measureText(t).width + size * 1.6, h = size * 2;
+    ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.roundRect(x, y, w, h, h / 2); ctx.fill();
+    ctx.fillStyle = INK; ctx.textBaseline = "middle"; ctx.fillText(t, x + size * 0.8, y + h / 2 + 1); ctx.textBaseline = "alphabetic";
+    return h;
+  }
+  async function storyImage(sl) {
+    await fontsReady();
+    const W = 1080, H = 1920, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const ctx = cv.getContext("2d"), fg = sl.t || INK, X = 96, MAXW = W - X * 2;
+    ctx.fillStyle = sl.c || C.blush; ctx.fillRect(0, 0, W, H);
+    // header
+    drawJar(ctx, X, 110, 1.5, [C.pink || "#F56B9C", "#FFE680"]);
+    ctx.fillStyle = fg; ctx.font = "900 52px Fraunces, Georgia, serif"; ctx.fillText("jamjar wrapped 2026", X + 92, 175);
+    // measure content height first
+    const blocks = [];
+    if (sl.kicker) blocks.push(["pill", sl.kicker]);
+    if (sl.stat) { ctx.font = `900 ${sl.stat.length > 5 ? 220 : 300}px Fraunces, Georgia, serif`; blocks.push(["text", [sl.stat], ctx.font, sl.stat.length > 5 ? 220 : 280]); }
+    if (sl.big) { ctx.font = "900 118px Fraunces, Georgia, serif"; blocks.push(["text", wrapText(ctx, sl.big.toLowerCase(), MAXW), ctx.font, 116]); }
+    if (sl.rank) sl.rank.forEach((r, i) => blocks.push(["text", [`${i + 1}  ${String(r).toLowerCase()}`], "900 92px Fraunces, Georgia, serif", 112]));
+    if (sl.list) sl.list.forEach(([k, v]) => blocks.push(["row", k, v]));
+    if (sl.line) { ctx.font = "400 50px 'Instrument Sans', sans-serif"; blocks.push(["text", wrapText(ctx, sl.line, MAXW), ctx.font, 70]); }
+    if (sl.italic && !sl.cta) { ctx.font = "italic 600 50px Fraunces, Georgia, serif"; blocks.push(["text", [sl.italic], ctx.font, 70]); }
+    const gap = 44;
+    const hOf = (b) => (b[0] === "pill" ? 80 : b[0] === "row" ? 96 : b[1].length * b[3]);
+    const total = blocks.reduce((a, b) => a + hOf(b) + gap, -gap);
+    let y = Math.max(320, (H - total) / 2);
+    for (const b of blocks) {
+      if (b[0] === "pill") { pill(ctx, b[1], X, y, 40); y += 80 + gap; continue; }
+      if (b[0] === "row") {
+        ctx.fillStyle = fg; ctx.font = "400 52px 'Instrument Sans', sans-serif"; ctx.fillText(b[1], X, y + 60);
+        ctx.font = "900 64px Fraunces, Georgia, serif"; const vw = ctx.measureText(b[2]).width; ctx.fillText(b[2], W - X - vw, y + 62);
+        ctx.globalAlpha = 0.3; ctx.fillRect(X, y + 88, MAXW, 3); ctx.globalAlpha = 1; y += 96 + gap; continue;
+      }
+      ctx.fillStyle = fg; ctx.font = b[2];
+      b[1].forEach((ln, i) => ctx.fillText(ln, X, y + b[3] * (i + 1) - b[3] * 0.18));
+      y += b[1].length * b[3] + gap;
+    }
+    // footer
+    ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.roundRect(X, H - 230, MAXW, 120, 60); ctx.fill();
+    ctx.fillStyle = INK; ctx.font = "700 44px 'Instrument Sans', sans-serif";
+    const cta = "make yours: jamjar-wrapped.netlify.app"; ctx.fillText(cta, (W - ctx.measureText(cta).width) / 2, H - 155);
+    return cv;
+  }
+  async function ogImage(jar) {
+    await fontsReady();
+    const V = VIBES[jar.vibe] || VIBES.classic;
+    const W = 1200, H = 630, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const ctx = cv.getContext("2d"), [bg, fg] = V.cards[4];
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    pill(ctx, "2026 wrapped", 80, 96, 22);
+    ctx.fillStyle = fg; ctx.font = "900 84px Fraunces, Georgia, serif";
+    const lines = wrapText(ctx, str(jar.headline, 80).toLowerCase() || "a year in a jar", 720).slice(0, 3);
+    lines.forEach((ln, i) => ctx.fillText(ln, 80, 240 + i * 86));
+    ctx.font = "400 34px 'Instrument Sans', sans-serif";
+    ctx.fillText(`${str(jar.name, 40) || "friend"}'s jar: ${str(jar.jar_name, 60)}`, 80, 240 + lines.length * 86 + 40);
+    if (jar.aura) { ctx.font = "italic 600 34px Fraunces, Georgia, serif"; ctx.fillText(`aura: ${str(jar.aura, 40)}`, 80, 240 + lines.length * 86 + 92); }
+    drawJar(ctx, 860, 120, 6.2, [V.cards[0][0], V.cards[2][0]]);
+    return cv;
+  }
+  const toBlob = (cv) => new Promise((r) => cv.toBlob(r, "image/png"));
+  async function saveCard(btn) {
+    const label = btn.textContent; btn.disabled = true; btn.textContent = "making your image…";
+    try {
+      const blob = await toBlob(await storyImage(deck[idx]));
+      const file = new File([blob], `my-2026-jar-${idx + 1}.png`, { type: "image/png" });
+      if (navigator.canShare?.({ files: [file] }) && matchMedia("(pointer:coarse)").matches) {
+        await navigator.share({ files: [file], title: "my 2026 jar" });
+      } else {
+        const a = el("a"); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.append(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      }
+      btn.textContent = "saved! ✓";
+    } catch (e) { btn.textContent = e?.name === "AbortError" ? label : "couldn't save: try again"; }
+    finally { btn.disabled = false; setTimeout(() => { btn.textContent = label; }, 2500); }
+  }
+  $("#save-card").addEventListener("click", (e) => saveCard(e.currentTarget));
+  async function uploadOg(slug, jar) {
+    try { const blob = await toBlob(await ogImage(jar)); await fetch(`/api/jars/${slug}/og`, { method: "POST", headers: { "content-type": "image/png" }, body: blob }); } catch { /* preview falls back to the default image */ }
+  }
 
   // ---------- routing ----------
   views.shelf = $("#shelf-view");

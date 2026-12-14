@@ -30,7 +30,20 @@ export default async (req, context) => {
     return json({ slug: row.slug, on_shelf: row.on_shelf, hearts: row.hearts, ...row.data });
   }
 
+  if (action === "og" && req.method === "GET") {
+    const [row] = await db.sql`SELECT og_png FROM jars WHERE slug = ${slug} AND hidden = FALSE`;
+    if (!row?.og_png) return Response.redirect(new URL("/og-wrapped.png", req.url), 302);
+    return new Response(row.og_png, { headers: { "content-type": "image/png", "cache-control": "public, max-age=86400, immutable" } });
+  }
   if (req.method !== "POST") return json({ error: "Use POST." }, 405);
+  if (action === "og") {
+    // First write wins: the maker's browser renders the preview once, right after the jar is made.
+    const buf = Buffer.from(await req.arrayBuffer());
+    const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+    if (buf.length < 1000 || buf.length > 400_000 || !buf.subarray(0, 8).equals(PNG)) return json({ error: "Send a PNG under 400 KB." }, 400);
+    const [row] = await db.sql`UPDATE jars SET og_png = ${buf} WHERE slug = ${slug} AND og_png IS NULL AND hidden = FALSE AND created_at > NOW() - INTERVAL '1 hour' RETURNING slug`;
+    return row ? json({ ok: true }) : json({ error: "Preview already set." }, 409);
+  }
   if (action === "shelf") {
     const [row] = await db.sql`UPDATE jars SET on_shelf = TRUE WHERE slug = ${slug} AND hidden = FALSE RETURNING slug`;
     return row ? json({ ok: true }) : json({ error: "That jar rolled away." }, 404);

@@ -212,3 +212,6 @@ body[data-vibe="goblin"] .slide.enter .big{animation-name:slam}
 .bars li{background:color-mix(in srgb,currentColor 22%,transparent)}
 .bars li.done{background:currentColor}
 body[data-vibe="goblin"] .tabs .tab-cta[aria-current="page"]{background:#B6FF3B;color:#121212;border-color:#F2F2F2}
+.under{display:flex;flex-direction:column;align-items:center;gap:8px}
+.btn-save{min-height:44px;padding:10px 20px;font-size:16px;background:var(--butter)}
+@media (max-width:520px){.under{padding:0 12px}}
