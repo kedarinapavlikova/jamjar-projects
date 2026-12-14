@@ -136,20 +136,24 @@
     lavender: { name: "lavender soul", emoji: "💜", bg: "#EFE9FB", fx: "swoosh", cards: [["#D9CCF5", "#2E1A47"], ["#5B3A29", "#FFFFFF"], ["#B9C4F5", "#1B2350"], ["#FFFFFF", "#5B3A29"], ["#E9E2FA", "#2E1A47"], ["#3C2A4D", "#FFFFFF"]] },
     disco: { name: "disco sparkle", emoji: "🪩", bg: "#F9DCDC", fx: "sparkle", cards: [["#F7C9CF", INK], ["#E3E6EA", INK], ["#F4D98B", INK], ["#CFE8C9", "#173B1C"], ["#FFD2A8", INK], ["#2A1033", "#FFFFFF"]] }
   };
-  let activeVibe = "classic";
-  function applyVibe(v) {
-    activeVibe = VIBES[v] ? v : "classic";
+  let activeVibe = "classic", customTheme = null;
+  function applyVibe(v, theme) {
+    const T = v === "custom" && theme ? theme : null;
+    activeVibe = T ? "custom" : VIBES[v] ? v : "classic";
     document.body.dataset.vibe = activeVibe;
-    document.body.style.background = activeVibe === "classic" ? "" : VIBES[activeVibe].bg;
-    fx.start(VIBES[activeVibe].fx);
+    document.body.classList.toggle("dark", !!T?.dark);
+    document.body.style.background = activeVibe === "classic" ? "" : T ? T.bg : VIBES[activeVibe].bg;
+    $("#phone").style.borderColor = T ? (T.dark ? T.cards[0][1] : INK) : "";
+    fx.start(T ? T.fx : VIBES[activeVibe].fx);
   }
+  const themeOf = (j) => (j.vibe === "custom" && j.theme?.cards?.length ? j.theme : VIBES[j.vibe] || VIBES.classic);
 
   // ---------- AI result -> slides ----------
   const str = (v, max = 220) => (typeof v === "string" ? v.slice(0, max) : "");
 
   function jarToSlides(j) {
     const name = str(j.name, 40) || "friend";
-    const V = VIBES[j.vibe] || VIBES.classic;
+    const V = themeOf(j);
     const card = (i) => ({ c: V.cards[i % V.cards.length][0], t: V.cards[i % V.cards.length][1] });
     let k = 0;
     const out = [{ ...card(4), kicker: "2026 wrapped", big: str(j.headline, 80) || `${name}'s year in a jar`, line: `${name}, this is ${str(j.jar_name, 60) || "your jar"}. Let's get a spatula in there.`, italic: j.word ? `one word: ${str(j.word, 30)}` : "tap next to start" }];
@@ -351,9 +355,37 @@
     const sw = el("span", "swatch"); sw.setAttribute("aria-hidden", "true");
     v.cards.slice(0, 3).forEach(([bg]) => { const d = el("span"); d.style.background = bg; sw.append(d); });
     label.append(el("span", "vibe-emoji", v.emoji), el("span", "vibe-name", v.name), sw);
-    input.addEventListener("change", () => applyVibe(key));
+    input.addEventListener("change", () => { $("#custom-vibe").hidden = true; applyVibe(key); });
     vibesEl.append(input, label);
   });
+  {
+    const input = el("input"); input.type = "radio"; input.name = "vibe"; input.value = "custom"; input.id = "vibe-custom";
+    const label = el("label", "vibe vibe-dream"); label.htmlFor = "vibe-custom";
+    label.append(el("span", "vibe-emoji", "✨"), el("span", "vibe-name", "dream up your own"), el("span", "vibe-sub", "AI designs it"));
+    input.addEventListener("change", () => { $("#custom-vibe").hidden = false; if (customTheme) applyVibe("custom", customTheme); $("#f-vibe").focus(); });
+    vibesEl.append(input, label);
+  }
+  async function designVibe() {
+    const prompt = $("#f-vibe").value.trim(), btn = $("#design-vibe"), out = $("#vibe-preview");
+    if (prompt.length < 3) { out.textContent = "Describe your vibe in a few words first."; $("#f-vibe").focus(); return null; }
+    btn.disabled = true; btn.textContent = "mixing paint…"; out.textContent = "AI is mixing your colours…";
+    try {
+      const r = await fetch("/api/vibe", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ prompt }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.theme) throw new Error(r.status === 429 ? "Easy, tiger: wait a minute, then try again." : d.error || "The paint got stuck. Try again.");
+      customTheme = d.theme; customTheme.prompt = prompt;
+      out.replaceChildren();
+      const sw = el("span", "swatch swatch-lg"); sw.setAttribute("aria-hidden", "true");
+      customTheme.cards.forEach(([bg, fg]) => { const c = el("span", null, "Aa"); c.style.background = bg; c.style.color = fg; sw.append(c); });
+      out.append(el("p", "vibe-result", `${customTheme.emoji} ${customTheme.name}`), sw, el("p", "help", `Effect: ${customTheme.fx || "none"}. Voice: ${customTheme.voice}`));
+      applyVibe("custom", customTheme);
+      return customTheme;
+    } catch (e) { out.textContent = e.message; return null; }
+    finally { btn.disabled = false; btn.textContent = "design it"; }
+  }
+  $("#design-vibe").addEventListener("click", designVibe);
+  $("#f-vibe").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); designVibe(); } });
+  $("#f-vibe").addEventListener("input", () => { customTheme = null; });
 
   const mine = new Set(JSON.parse(sessionStorage.getItem("mine") || "[]"));
   const cache = {};
@@ -367,14 +399,15 @@
     const bad = stats.find((x) => !/^[0-9][0-9,.]*\+?$/.test(x.value));
     if (bad) { err.textContent = `Use a number for "${bad.label}" (like 12 or 300+).`; return; }
     const vibe = (form.querySelector("input[name=vibe]:checked") || {}).value || "classic";
-    const payload = { name: $("#f-name").value.trim(), word: $("#f-word").value.trim(), wins, stats, vibe };
+    if (vibe === "custom" && !customTheme && !(await designVibe())) { err.textContent = "Design your vibe first, or pick one of the others."; return; }
+    const payload = { name: $("#f-name").value.trim(), word: $("#f-word").value.trim(), wins, stats, vibe, ...(vibe === "custom" ? { theme: { name: customTheme.name, emoji: customTheme.emoji, page: customTheme.bg, effect: customTheme.fx || "none", voice: customTheme.voice, cards: customTheme.cards.map(([bg, text]) => ({ bg, text })) } } : {}) };
     go.disabled = true; form.hidden = true; loading.hidden = false;
     let li = 0; const ticker = setInterval(() => { $("#loading-line").textContent = LINES[++li % LINES.length]; }, 2200);
     try {
       const res = await fetch("/api/wrap", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data.error) throw new Error(res.status === 429 ? "Whoa, lots of jars at once. Wait a minute and try again." : data.error || "Something went sideways. Try again.");
-      const jar = { name: data.name, word: data.word, vibe: data.vibe, jar_name: data.jar_name, headline: data.headline, slides: data.slides, stat_cards: data.stat_cards, top_three: data.top_three, aura: data.aura, silly_stat: data.silly_stat, love_note: data.love_note, next_jar: data.next_jar };
+      const jar = { name: data.name, word: data.word, vibe: data.vibe, theme: data.theme, jar_name: data.jar_name, headline: data.headline, slides: data.slides, stat_cards: data.stat_cards, top_three: data.top_three, aura: data.aura, silly_stat: data.silly_stat, love_note: data.love_note, next_jar: data.next_jar };
       sharePayload = b64e(JSON.stringify(jar));
       if (data.slug) {
         mine.add(data.slug); sessionStorage.setItem("mine", JSON.stringify([...mine]));
@@ -461,7 +494,7 @@
   }
   async function ogImage(jar) {
     await fontsReady();
-    const V = VIBES[jar.vibe] || VIBES.classic;
+    const V = themeOf(jar);
     const W = 1200, H = 630, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
     const ctx = cv.getContext("2d"), [bg, fg] = V.cards[4];
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
@@ -507,7 +540,7 @@
     });
   }
   function showJar(jar) {
-    applyVibe(jar.vibe);
+    applyVibe(jar.vibe, jar.theme);
     loadDeck(jarToSlides(jar), "yours"); setView("deck");
     document.title = `${str(jar.name, 40) || "my"} 2026 wrapped · a year in a jar`;
     $(".big", slidesEl)?.focus({ preventScroll: true });
@@ -536,7 +569,7 @@
       } catch { /* fall through to Keds' deck */ }
     }
     document.title = "keds' 2026 wrapped · a year in a jar";
-    if (h === "#make") { applyVibe((form.querySelector("input[name=vibe]:checked") || {}).value); }
+    if (h === "#make") { applyVibe((form.querySelector("input[name=vibe]:checked") || {}).value, customTheme); }
     else applyVibe("classic");
     if (h === "#make") { setView("make"); $("#make-h").focus?.({ preventScroll: true }); return; }
     if (h === "#shelf") { setView("shelf"); $("#shelf-h").focus?.({ preventScroll: true }); renderShelf(); return; }

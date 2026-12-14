@@ -113,6 +113,15 @@
           <legend>Pick your vibe</legend>
           <p class="help">It changes your colours, effects, and how AI writes your story.</p>
           <div class="vibes" id="vibes"></div>
+          <div class="custom-vibe" id="custom-vibe" hidden>
+            <label for="f-vibe">Describe your vibe</label>
+            <div class="row-in">
+              <input id="f-vibe" maxlength="100" autocomplete="off" placeholder="e.g. cozy cabin at midnight, hot chocolate, fuzzy socks">
+              <button type="button" class="btn btn-teal" id="design-vibe">design it</button>
+            </div>
+            <p class="help">AI picks your colours, effect, and writing voice. Every colour pair gets a readability check.</p>
+            <div class="vibe-preview" id="vibe-preview" aria-live="polite"></div>
+          </div>
         </fieldset>
 
 
