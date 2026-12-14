@@ -1,6 +1,8 @@
 // POST /api/wrap — turns anyone's year into a jamjar-style "Wrapped" via Netlify AI Gateway.
 // The gateway injects ANTHROPIC_API_KEY + ANTHROPIC_BASE_URL at runtime, so new Anthropic() just works.
 import Anthropic from "@anthropic-ai/sdk";
+import { getDatabase } from "@netlify/database";
+import { randomBytes } from "node:crypto";
 
 const MODELS = ["claude-sonnet-5-5", "claude-haiku-5-5"];
 const LIMITS = { name: 40, win: 140, wins: 8, word: 30 };
@@ -110,7 +112,18 @@ export default async (req) => {
       });
       const out = msg.content.find((c) => c.type === "tool_use")?.input;
       if (!out?.slides?.length) throw new Error("empty");
-      return json({ name: name || "friend", word, ...noDashes(out), model: msg.model });
+      const jar = { name: name || "friend", word, ...noDashes(out) };
+      // Save the finished story (not the typed moments) so the share link is short and the shelf works.
+      let slug = null;
+      try {
+        slug = randomBytes(8).toString("base64url").replace(/[^a-zA-Z0-9]/g, "").toLowerCase().slice(0, 10).padEnd(8, "0");
+        await getDatabase().sql`INSERT INTO jars (slug, name, jar_name, headline, aura, data)
+          VALUES (${slug}, ${jar.name}, ${jar.jar_name ?? null}, ${jar.headline ?? null}, ${jar.aura ?? null}, ${JSON.stringify(jar)}::jsonb)`;
+      } catch (e) {
+        console.error("jar save failed:", e?.message);
+        slug = null;
+      }
+      return json({ ...jar, slug, model: msg.model });
     } catch (e) {
       lastErr = e;
       console.error(`wrap failed on ${model}:`, e?.status, e?.message);

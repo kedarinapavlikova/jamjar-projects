@@ -4,6 +4,10 @@
   "type": "module",
   "description": "Keds' 2026 Wrapped, plus a jar-maker that wraps anyone's year with Netlify AI Gateway.",
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.21.0"
+    "@anthropic-ai/sdk": "^1.21.0",
+    "@netlify/database": "^2.0.4"
+  },
+  "devDependencies": {
+    "@netlify/database-dev": "^1.0.2"
   }
 }

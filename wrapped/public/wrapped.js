@@ -14,13 +14,14 @@
     { c: C.butter, kicker: "first app", big: "giveitaway", line: "Free kids' clothes and gear, swapped between neighbours. It started with one box of hand-me-downs. Now outgrown stuff finds its next kid.", link: ["give or get", "https://giveitawayapp.com"] },
     { c: C.teal, kicker: "for the littles", big: "pathwords", line: "Gentle word games for early readers, ages 4 and up. Spelling, but make it fun.", link: ["play", "https://pathwords.netlify.app/"] },
     { c: C.lime, kicker: "the sequel", big: "pathwords +", line: "More games on the shelf, including readcards: flashcards for growing readers.", link: ["play readcards", "https://pathwords.netlify.app/readcards"] },
+    { c: C.pool, kicker: "on the beat", big: "jam method barre", line: "My barre method and teacher training: functional strength, longevity, and joy on the beat. I teach it, and now I train the teachers.", link: ["train with me", "https://sweatbarretraining.netlify.app/"] },
     { c: C.blush, kicker: "the shelf", big: "jamjar projects", line: "One home for all of it: barre, kids' apps, recipes, AI tools, and honest writing. Joy, movement, realness.", link: ["visit jamjar", "https://jamjarprojects.netlify.app/"] },
     { c: C.butter, kicker: "most replayed", stat: "39", big: "recipes on thetreatlife", line: "My old TreatYoSelf food column, reborn as a recipe site. Treats are a love language.", link: ["get baking", "https://jamjarprojects.netlify.app/treatlife/"] },
-    { c: C.hot, kicker: "small but mighty", big: "bravery jar", line: "A jar for brave moments, big and small. Because doing the scary thing deserves to be counted.", link: ["open the jar", "https://bravery-jar.netlify.app/"] },
+    { c: C.hot, kicker: "small but mighty", big: "bravery jar", line: "A jar for brave moments, big and small. Because doing the scary thing deserves to be counted.", link: ["open the jar", "https://braveryjar.netlify.app/"] },
     { c: C.teal, kicker: "the plot twist", big: "a wedding website", line: "Built in a single day. Same jar, fancier lid." },
-    { c: C.white, kicker: "by the numbers", big: "zero to shipped", list: [["AI tools in January", "0"], ["things shipped", "7"], ["weekly work automations", "12"], ["Claude skills", "30+"], ["recipes", "39"], ["em dashes used", "0"]] },
+    { c: C.white, kicker: "by the numbers", big: "zero to shipped", list: [["AI tools in January", "0"], ["things shipped", "8"], ["weekly work automations", "12"], ["Claude skills", "30+"], ["recipes", "39"], ["em dashes used", "0"]] },
     { c: C.lime, kicker: "top genres", big: "my 2026 sound", rank: ["joy", "movement", "realness"], line: "Aura: bubblegum momentum." },
-    { c: C.blush, kicker: "your turn", big: "what's in your jar?", line: "Type a few moments from your year. AI wraps them into your own story, jamjar style.", cta: true }
+    { c: C.blush, kicker: "your turn", big: "what's in your jar?", line: "Type a few moments from your year. AI wraps them into your own story, jamjar style.", cta: true, counter: true }
   ];
 
   const SHOW_WORK = false; // flip on once Keds approves the day-job wording
@@ -37,7 +38,8 @@
 
   const views = { deck: $("#deck-view"), make: $("#make-view") };
   const slidesEl = $("#slides"), barsEl = $("#bars"), prevBtn = $("#prev"), nextBtn = $("#next"), jam = $("#jam");
-  let deck = KEDS, idx = 0, deckKind = "keds", sharePayload = null;
+  let deck = KEDS, idx = 0, deckKind = "keds", sharePayload = null, jarCount = null;
+  let current = {}; // the jar on screen: { slug, own, on_shelf, hearts }
 
   function renderSlide(s, i, total) {
     const n = el("div", "slide");
@@ -63,15 +65,30 @@
       a.append(el("span", "sr-only", " (opens in a new tab)"));
       actions.append(a);
     }
+    if (s.counter && jarCount != null) n.insertBefore(el("p", "line it", `${jarCount} ${jarCount === 1 ? "jar" : "jars"} filled so far.`), n.querySelector(".line"));
     if (s.cta) {
-      const a = el("a", "btn btn-teal", "make your jar"); a.href = "#make"; actions.append(a);
+      const a = el("a", "btn btn-teal", "make your jar"); a.href = "#make";
+      const sh = el("a", "btn", "see the shelf"); sh.href = "#shelf";
+      actions.append(a, sh);
     }
     if (s.share) {
+      if (current.slug && current.own && !current.on_shelf) {
+        const put = el("button", "btn btn-pink", "put it on the shelf"); put.type = "button";
+        put.addEventListener("click", () => shelve(put));
+        actions.append(put);
+      }
+      if (current.slug && !current.own) {
+        const h = el("button", "btn heart", `♥ ${current.hearts || 0}`); h.type = "button";
+        h.setAttribute("aria-label", `Send this jar a heart. ${current.hearts || 0} so far.`);
+        h.addEventListener("click", () => heart(current.slug, h), { once: true });
+        actions.append(h);
+      }
       const b = el("button", "btn btn-teal", "copy my share link"); b.type = "button";
+      if (!current.own) b.textContent = "copy this link";
       b.addEventListener("click", () => copyShare(b));
-      const again = el("a", "btn", "make your own"); again.href = "#make";
-      const keds = el("a", "btn", "see keds' year"); keds.href = "#keds";
-      actions.append(b, again, keds);
+      const again = el("a", "btn", current.own ? "make another" : "make your own"); again.href = "#make";
+      const sh = el("a", "btn", "see the shelf"); sh.href = "#shelf";
+      actions.append(b, again, sh);
     }
     if (actions.childElementCount) n.append(actions);
     return n;
@@ -133,11 +150,68 @@
   const b64d = (s) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)));
 
   async function copyShare(btn) {
-    const url = `${location.origin}${location.pathname}#jar=${sharePayload}`;
+    const url = current.slug ? `${location.origin}/#j=${current.slug}` : `${location.origin}${location.pathname}#jar=${sharePayload}`;
     try {
       if (navigator.share && matchMedia("(pointer:coarse)").matches) await navigator.share({ title: "my 2026 jar", url });
       else { await navigator.clipboard.writeText(url); btn.textContent = "copied!"; }
-    } catch { btn.textContent = "copy failed: use the address bar"; history.replaceState(null, "", `#jar=${sharePayload}`); }
+    } catch { btn.textContent = "copy failed: use the address bar"; }
+  }
+
+  async function shelve(btn) {
+    btn.disabled = true; btn.textContent = "shelving…";
+    try {
+      const r = await fetch(`/api/jars/${current.slug}/shelf`, { method: "POST" });
+      if (!r.ok) throw 0;
+      current.on_shelf = true; btn.textContent = "on the shelf! ✓";
+    } catch { btn.disabled = false; btn.textContent = "try again: put it on the shelf"; }
+  }
+  async function heart(slug, btn) {
+    btn.disabled = true;
+    try {
+      const r = await fetch(`/api/jars/${slug}/heart`, { method: "POST" });
+      const d = await r.json();
+      if (r.ok) { btn.textContent = `♥ ${d.hearts}`; btn.setAttribute("aria-label", `You sent a heart. ${d.hearts} so far.`); btn.classList.add("hearted"); }
+    } catch { /* hearts are a bonus */ }
+  }
+
+  // ---------- the shelf ----------
+  const JAR_COLORS = [["#F56B9C", "#FFE680"], ["#2EC4C0", "#FFD6E8"], ["#FFE680", "#F56B9C"], ["#E7FF73", "#2EC4C0"], ["#FA6BA4", "#B9ECE9"]];
+  const NS = "http://www.w3.org/2000/svg";
+  function jarSvg(i) {
+    const [a, b] = JAR_COLORS[i % JAR_COLORS.length];
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 48 56"); svg.setAttribute("aria-hidden", "true"); svg.classList.add("shelf-jar");
+    const parts = [
+      ["rect", { x: 12, y: 3, width: 24, height: 9, rx: 4.5, fill: "#2EC4C0" }],
+      ["path", { d: "M14 16h20c5 3 8 8 8 14v12c0 6-5 11-11 11H17C11 53 6 48 6 42V30c0-6 3-11 8-14z", fill: "#FFFFFF" }],
+      ["path", { d: "M7 30q6-4 12 0t12 0t10 0v12c0 5-4 10-10 10H17c-5 0-10-5-10-10z", fill: a }],
+      ["path", { d: "M7 41q6-3 12 0t12 0t10 0v1c0 5-4 10-10 10H17c-5 0-10-5-10-10z", fill: b }],
+      ["path", { d: "M14 16h20c5 3 8 8 8 14v12c0 6-5 11-11 11H17C11 53 6 48 6 42V30c0-6 3-11 8-14z", fill: "none", stroke: "#2A1033", "stroke-width": 2.5, "stroke-linejoin": "round" }]
+    ];
+    parts.forEach(([t, attrs]) => { const n = document.createElementNS(NS, t); Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v)); svg.append(n); });
+    return svg;
+  }
+  async function loadCount() {
+    try { const r = await fetch("/api/jars"); if (r.ok) { const d = await r.json(); jarCount = d.count; return d; } } catch {}
+    return null;
+  }
+  async function renderShelf() {
+    const list = $("#shelf"), count = $("#shelf-count");
+    list.replaceChildren(); count.textContent = "Counting jars…";
+    const d = await loadCount();
+    if (!d) { count.textContent = "The shelf is taking a nap. Try again in a sec."; return; }
+    count.textContent = `${d.count} ${d.count === 1 ? "jar" : "jars"} filled so far. ${d.jars.length} on the shelf.`;
+    $("#shelf-empty").hidden = d.jars.length > 0;
+    d.jars.forEach((j, i) => {
+      const li = el("li", "shelf-item");
+      const a = el("a", "shelf-link"); a.href = `#j=${j.slug}`;
+      const plank = el("span", "plank"); plank.setAttribute("aria-hidden", "true");
+      a.append(jarSvg(i), plank, el("span", "shelf-name", str(j.jar_name, 60) || "a jar"), el("span", "shelf-who", `${str(j.name, 40) || "friend"} · ${str(j.aura, 40)}`));
+      const h = el("button", "heart heart-sm", `♥ ${j.hearts}`); h.type = "button";
+      h.setAttribute("aria-label", `Send ${str(j.name, 40) || "this jar"} a heart. ${j.hearts} so far.`);
+      h.addEventListener("click", () => heart(j.slug, h), { once: true });
+      li.append(a, h); list.append(li);
+    });
   }
 
   // ---------- jar maker form ----------
@@ -171,6 +245,8 @@
     if (target) { target.value = b.textContent; target.focus(); }
   }));
 
+  const mine = new Set(JSON.parse(sessionStorage.getItem("mine") || "[]"));
+  const cache = {};
   const LINES = ["putting your year in the jar…", "screwing the lid on tight…", "adding a little jam…", "counting the small wins too…", "almost ready to tip it out…"];
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -186,7 +262,11 @@
       if (!res.ok || data.error) throw new Error(res.status === 429 ? "Whoa, lots of jars at once. Wait a minute and try again." : data.error || "Something went sideways. Try again.");
       const jar = { name: data.name, word: data.word, jar_name: data.jar_name, headline: data.headline, slides: data.slides, top_three: data.top_three, aura: data.aura, silly_stat: data.silly_stat, next_jar: data.next_jar };
       sharePayload = b64e(JSON.stringify(jar));
-      history.pushState(null, "", `#jar=${sharePayload}`);
+      if (data.slug) {
+        mine.add(data.slug); sessionStorage.setItem("mine", JSON.stringify([...mine]));
+        cache[data.slug] = { ...jar, slug: data.slug, on_shelf: false, hearts: 0 };
+        history.pushState(null, "", `#j=${data.slug}`);
+      } else history.pushState(null, "", `#jar=${sharePayload}`);
       route();
     } catch (ex) {
       err.textContent = ex.message; form.hidden = false; err.focus?.();
@@ -196,32 +276,51 @@
   });
 
   // ---------- routing ----------
+  views.shelf = $("#shelf-view");
   function setView(name) {
-    views.deck.hidden = name !== "deck"; views.make.hidden = name !== "make";
+    window.scrollTo(0, 0);
+    views.deck.hidden = name !== "deck"; views.make.hidden = name !== "make"; views.shelf.hidden = name !== "shelf";
     document.querySelectorAll(".tabs a").forEach((a) => {
-      const on = (a.dataset.view === "make" && name === "make") || (a.dataset.view === "keds" && name === "deck" && deckKind === "keds");
+      const on = (a.dataset.view === name) || (a.dataset.view === "keds" && name === "deck" && deckKind === "keds");
       on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
     });
   }
-  function route() {
+  function showJar(jar) {
+    loadDeck(jarToSlides(jar), "yours"); setView("deck");
+    document.title = `${str(jar.name, 40) || "my"} 2026 wrapped · a year in a jar`;
+    $(".big", slidesEl)?.focus({ preventScroll: true });
+  }
+  async function route() {
     const h = location.hash;
+    if (h.startsWith("#j=")) {
+      const slug = h.slice(3).replace(/[^a-z0-9]/g, "");
+      let jar = cache[slug];
+      if (!jar) {
+        setView("deck"); slidesEl.replaceChildren(el("div", "slide", "")); $(".slide", slidesEl).append(el("p", "big", "opening the jar…"));
+        try { const r = await fetch(`/api/jars/${slug}`); if (!r.ok) throw 0; jar = cache[slug] = await r.json(); }
+        catch { jar = null; }
+      }
+      if (jar) {
+        current = { slug, own: mine.has(slug), on_shelf: !!jar.on_shelf, hearts: jar.hearts || 0 };
+        sharePayload = null; showJar(jar); return;
+      }
+    }
     if (h.startsWith("#jar=")) {
       try {
         const jar = JSON.parse(b64d(h.slice(5)));
         if (!jar || !Array.isArray(jar.slides)) throw 0;
-        sharePayload = h.slice(5);
-        loadDeck(jarToSlides(jar), "yours"); setView("deck");
-        document.title = `${str(jar.name, 40) || "my"} 2026 wrapped · a year in a jar`;
-        $(".big", slidesEl)?.focus({ preventScroll: true });
-        return;
+        sharePayload = h.slice(5); current = { own: false };
+        showJar(jar); return;
       } catch { /* fall through to Keds' deck */ }
     }
     document.title = "keds' 2026 wrapped · a year in a jar";
-    if (h === "#make") { setView("make"); $("#make-h").focus?.(); return; }
+    if (h === "#make") { setView("make"); $("#make-h").focus?.({ preventScroll: true }); return; }
+    if (h === "#shelf") { setView("shelf"); $("#shelf-h").focus?.({ preventScroll: true }); renderShelf(); return; }
     if (deckKind !== "keds" || !slidesEl.childElementCount) loadDeck(KEDS, "keds");
     setView("deck");
   }
   $("#make-h").tabIndex = -1;
   window.addEventListener("hashchange", route);
   route();
+  loadCount();
 })();

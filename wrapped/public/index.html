@@ -29,6 +29,7 @@
   <nav aria-label="Wrapped">
     <ul class="tabs">
       <li><a href="#keds" data-view="keds">keds' year</a></li>
+      <li><a href="#shelf" data-view="shelf">the shelf</a></li>
       <li><a href="#make" data-view="make" class="tab-cta">make your jar</a></li>
     </ul>
   </nav>
@@ -48,6 +49,18 @@
         <button class="tap tap-next" id="next" type="button" aria-label="Next card"><span aria-hidden="true">›</span></button>
       </div>
       <p class="hint">Tap the arrows, or use ← → on your keyboard.</p>
+    </div>
+  </section>
+
+  <!-- the shelf: jars saved in Netlify Database -->
+  <section id="shelf-view" class="view" aria-labelledby="shelf-h" hidden>
+    <div class="shelf-wrap">
+      <p class="chip">the shelf</p>
+      <h1 id="shelf-h" class="h1" tabindex="-1">everyone's jars</h1>
+      <p class="lede" id="shelf-count" aria-live="polite">Counting jars…</p>
+      <ul class="shelf" id="shelf"></ul>
+      <p class="empty" id="shelf-empty" hidden>The shelf is empty. Be the first jar up there.</p>
+      <a class="btn btn-big" href="#make">make your jar</a>
     </div>
   </section>
 
@@ -88,7 +101,7 @@
 
         <p class="error" id="form-error" role="alert"></p>
         <button class="btn btn-big" type="submit" id="go">fill my jar</button>
-        <p class="fine">Your moments go to an AI model through Netlify AI Gateway to write your jar. We don't save them anywhere: your jar lives only in your share link.</p>
+        <p class="fine">Your moments go to an AI model through Netlify AI Gateway to write your jar. We never save what you type. We save the finished jar so your share link works, and it only shows on the public shelf if you put it there.</p>
       </form>
 
       <div class="loading" id="loading" hidden>
@@ -100,8 +113,8 @@
 </main>
 
 <footer class="foot">
-  <p>A <a href="https://jamjarprojects.netlify.app/">jamjar project</a> by Keddy Pavlik. Built on Netlify with AI Gateway.</p>
-  <p class="fine">Privacy: no accounts, no cookies, no trackers. The jar maker sends your moments to an AI model to write your story and stores nothing.</p>
+  <p>A <a href="https://jamjarprojects.netlify.app/">jamjar project</a> by Keddy Pavlik. Built on Netlify with AI Gateway and Netlify Database.</p>
+  <p class="fine">Privacy: no accounts, no cookies, no trackers. The jar maker sends your moments to an AI model to write your story. We store the finished story (not what you typed) so share links work; it goes on the public shelf only if you choose.</p>
 </footer>
 
 <script src="wrapped.js" defer></script>
