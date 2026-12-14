@@ -69,7 +69,7 @@
     if (s.share) {
       const b = el("button", "btn btn-teal", "copy my share link"); b.type = "button";
       b.addEventListener("click", () => copyShare(b));
-      const again = el("a", "btn", "make another"); again.href = "#make";
+      const again = el("a", "btn", "make your own"); again.href = "#make";
       const keds = el("a", "btn", "see keds' year"); keds.href = "#keds";
       actions.append(b, again, keds);
     }

@@ -124,3 +124,11 @@ input::placeholder{color:#6B5470}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.slide .big:focus{outline:none}
+.slide[style*="#FFFFFF"] .kicker{background:var(--blush)}
+@media (max-width:520px){
+  .top{padding:8px 12px;flex-wrap:nowrap}
+  .brand .fr{font-size:22px}
+  .tabs{gap:4px}
+  .tabs a{padding:8px 12px;font-size:15px}
+}
