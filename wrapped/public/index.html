@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>keds' 2026 wrapped · a year in a jar</title>
+<meta name="description" content="Keddy Pavlik's 2026 Wrapped: from zero AI to seven shipped projects. Then wrap your own year in a jar, written by AI.">
+<meta name="author" content="Keddy Pavlik">
+<meta name="theme-color" content="#FFD6E8">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="wrapped.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="jamjar projects">
+<meta property="og:title" content="keds' 2026 wrapped · a year in a jar">
+<meta property="og:description" content="From zero AI to seven shipped projects. Then wrap your own year in a jar.">
+<meta property="og:image" content="https://jamjar-wrapped.netlify.app/og-wrapped.png">
+<meta property="og:image:alt" content="A pink card that says keds' 2026 wrapped, with a jam jar filling up.">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the story</a>
+
+<header class="top">
+  <a class="brand" href="https://jamjarprojects.netlify.app/" aria-label="jamjar projects home">
+    <svg width="26" height="30" viewBox="0 0 48 56" aria-hidden="true"><rect x="12" y="3" width="24" height="9" rx="4.5" fill="#2EC4C0"/><path d="M14 16h20c5 3 8 8 8 14v12c0 6-5 11-11 11H17C11 53 6 48 6 42V30c0-6 3-11 8-14z" fill="#FFFFFF" stroke="#F56B9C" stroke-width="3.5" stroke-linejoin="round"/><path d="M8 36q6-4 12 0t12 0t9 0v6c0 5-4 9-9 9H17c-5 0-9-4-9-9z" fill="#FFE680"/></svg>
+    <span class="fr">jamjar</span>
+  </a>
+  <nav aria-label="Wrapped">
+    <ul class="tabs">
+      <li><a href="#keds" data-view="keds">keds' year</a></li>
+      <li><a href="#make" data-view="make" class="tab-cta">make your jar</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="stage" tabindex="-1">
+  <!-- story deck (Keds' year, or a visitor's AI-wrapped year) -->
+  <section id="deck-view" class="view" aria-label="Wrapped story" hidden>
+    <div class="deck-wrap">
+      <div class="phone" id="phone">
+        <ol class="bars" id="bars" aria-hidden="true"></ol>
+        <div class="jar-meter" aria-hidden="true">
+          <svg viewBox="0 0 48 56" width="40" height="46"><defs><clipPath id="jarclip"><path d="M14 16h20c5 3 8 8 8 14v12c0 6-5 11-11 11H17C11 53 6 48 6 42V30c0-6 3-11 8-14z"/></clipPath></defs><rect x="12" y="3" width="24" height="9" rx="4.5" fill="#2EC4C0"/><path d="M14 16h20c5 3 8 8 8 14v12c0 6-5 11-11 11H17C11 53 6 48 6 42V30c0-6 3-11 8-14z" fill="#FFFFFF"/><g clip-path="url(#jarclip)"><rect id="jam" x="0" y="56" width="48" height="56" fill="#F56B9C"/></g><path d="M14 16h20c5 3 8 8 8 14v12c0 6-5 11-11 11H17C11 53 6 48 6 42V30c0-6 3-11 8-14z" fill="none" stroke="#2A1033" stroke-width="3" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="slides" id="slides" aria-live="polite"></div>
+        <button class="tap tap-prev" id="prev" type="button" aria-label="Previous card"><span aria-hidden="true">‹</span></button>
+        <button class="tap tap-next" id="next" type="button" aria-label="Next card"><span aria-hidden="true">›</span></button>
+      </div>
+      <p class="hint">Tap the arrows, or use ← → on your keyboard.</p>
+    </div>
+  </section>
+
+  <!-- jar maker -->
+  <section id="make-view" class="view" aria-labelledby="make-h" hidden>
+    <div class="make">
+      <p class="chip">your turn</p>
+      <h1 id="make-h" class="h1">wrap your year in a jar</h1>
+      <p class="lede">Drop in the moments you're proud of, big or tiny. AI turns them into your own 2026 Wrapped, in jamjar style.</p>
+
+      <form id="make-form" novalidate>
+        <div class="field-row">
+          <div class="field">
+            <label for="f-name">Your first name <span class="opt">(optional)</span></label>
+            <input id="f-name" name="name" autocomplete="given-name" maxlength="40">
+          </div>
+          <div class="field">
+            <label for="f-word">Your one word for 2026 <span class="opt">(optional)</span></label>
+            <input id="f-word" name="word" autocomplete="off" maxlength="30" placeholder="e.g. brave">
+          </div>
+        </div>
+
+        <fieldset class="field">
+          <legend>Your moments <span class="opt">(3 to 8)</span></legend>
+          <p class="help" id="wins-help">One per line. Wins, firsts, survivals, all count. Keep it short.</p>
+          <ol id="wins" class="wins"></ol>
+          <button type="button" class="btn btn-ghost" id="add-win">+ add another moment</button>
+        </fieldset>
+
+        <div class="examples" aria-label="Need ideas? Tap to add one">
+          <span class="ex-label">Need ideas?</span>
+          <button type="button" class="ex">ran my first 5k</button>
+          <button type="button" class="ex">learned to say no</button>
+          <button type="button" class="ex">built a thing with AI</button>
+          <button type="button" class="ex">kept a plant alive</button>
+          <button type="button" class="ex">went back to work</button>
+        </div>
+
+        <p class="error" id="form-error" role="alert"></p>
+        <button class="btn btn-big" type="submit" id="go">fill my jar</button>
+        <p class="fine">Your moments go to an AI model through Netlify AI Gateway to write your jar. We don't save them anywhere: your jar lives only in your share link.</p>
+      </form>
+
+      <div class="loading" id="loading" hidden>
+        <svg class="big-jar" viewBox="0 0 48 56" aria-hidden="true"><defs><clipPath id="jarclip2"><path d="M14 16h20c5 3 8 8 8 14v12c0 6-5 11-11 11H17C11 53 6 48 6 42V30c0-6 3-11 8-14z"/></clipPath></defs><rect x="12" y="3" width="24" height="9" rx="4.5" fill="#2EC4C0"/><path d="M14 16h20c5 3 8 8 8 14v12c0 6-5 11-11 11H17C11 53 6 48 6 42V30c0-6 3-11 8-14z" fill="#FFFFFF"/><g clip-path="url(#jarclip2)"><rect class="fill-anim" x="0" y="20" width="48" height="56" fill="#F56B9C"/></g><path d="M14 16h20c5 3 8 8 8 14v12c0 6-5 11-11 11H17C11 53 6 48 6 42V30c0-6 3-11 8-14z" fill="none" stroke="#2A1033" stroke-width="3" stroke-linejoin="round"/></svg>
+        <p class="sub" id="loading-line" role="status">putting your year in the jar…</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>A <a href="https://jamjarprojects.netlify.app/">jamjar project</a> by Keddy Pavlik. Built on Netlify with AI Gateway.</p>
+  <p class="fine">Privacy: no accounts, no cookies, no trackers. The jar maker sends your moments to an AI model to write your story and stores nothing.</p>
+</footer>
+
+<script src="wrapped.js" defer></script>
+</body>
+</html>
