@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>keds' 2026 wrapped · a year in a jar</title>
-<meta name="description" content="Keddy Pavlik's 2026 Wrapped: from zero AI to seven shipped projects. Then wrap your own year in a jar, written by AI.">
+<meta name="description" content="Keddy Pavlik's 2026 Wrapped: from zero AI to eight shipped projects. Then wrap your own year in a jar; AI wraps it for you.">
 <meta name="author" content="Keddy Pavlik">
 <meta name="theme-color" content="#FFD6E8">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="jamjar projects">
 <meta property="og:title" content="keds' 2026 wrapped · a year in a jar">
-<meta property="og:description" content="From zero AI to seven shipped projects. Then wrap your own year in a jar.">
+<meta property="og:description" content="From zero AI to eight shipped projects. Then wrap your own year in a jar.">
 <meta property="og:image" content="https://jamjar-wrapped.netlify.app/og-wrapped.png">
 <meta property="og:image:alt" content="A pink card that says keds' 2026 wrapped, with a jam jar filling up.">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@
   </a>
   <nav aria-label="Wrapped">
     <ul class="tabs">
-      <li><a href="#keds" data-view="keds">keds' year</a></li>
+      <li><a href="#" data-view="home">keds' year</a></li>
       <li><a href="#shelf" data-view="shelf">the shelf</a></li>
       <li><a href="#make" data-view="make" class="tab-cta">make your jar</a></li>
     </ul>
@@ -36,6 +36,76 @@
 </header>
 
 <main id="stage" tabindex="-1">
+  <!-- landing: Keds' year at a glance -->
+  <section id="home-view" class="view home" aria-labelledby="home-h" hidden>
+    <div class="home-hero">
+      <p class="chip">2026 wrapped</p>
+      <h1 id="home-h" class="h1" tabindex="-1">keds' year in a jar</h1>
+      <p class="lede">From zero AI in January to eight shipped projects by December. Here's everything that went in the jar, including the sticky bits.</p>
+      <div class="row">
+        <a class="btn btn-big" href="#keds">▶ play my wrapped</a>
+        <a class="btn btn-big btn-teal" href="#make">make your jar</a>
+      </div>
+    </div>
+
+    <section class="band band-white" aria-labelledby="nums-h">
+      <h2 id="nums-h" class="h2">by the numbers</h2>
+      <p class="fine">Code stats from my GitHub repos (all commits through Dec 14, 2026).</p>
+      <ul class="nums">
+        <li class="n-butter"><b>0</b><span>AI tools in my life in January</span></li>
+        <li class="n-hot"><b>8</b><span>things shipped</span></li>
+        <li class="n-teal"><b>37,757</b><span>lines of code added</span></li>
+        <li class="n-lime"><b>12,053</b><span>lines deleted (deleting is shipping too)</span></li>
+        <li class="n-blush"><b>183</b><span>commits across 5 repos</span></li>
+        <li class="n-butter"><b>51</b><span>days I pushed code</span></li>
+        <li class="n-teal"><b>4,475</b><span>lines in GiveItAway's one and only index.html</span></li>
+        <li class="n-hot"><b>30+</b><span>Claude skills in my library</span></li>
+        <li class="n-lime"><b>12</b><span>AI automations running my work week</span></li>
+        <li class="n-blush"><b>39</b><span>family recipes on thetreatlife</span></li>
+        <li class="n-butter"><b>$6.79</b><span>spent on GiveItAway's first domain</span></li>
+        <li class="n-teal"><b>0</b><span>em dashes used</span></li>
+      </ul>
+    </section>
+
+    <section class="band band-blush" aria-labelledby="shelf2-h">
+      <h2 id="shelf2-h" class="h2">what went in the jar</h2>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <section class="band band-butter" aria-labelledby="curve-h">
+      <h2 id="curve-h" class="h2">curveballs</h2>
+      <p class="sub it">The bugs were the curriculum. Straight from my dev diary:</p>
+      <ul class="cards-3">
+        <li><b>one typo, zero listings</b><span>A duplicate <code>const</code> took down GiveItAway's entire feed. One screenshot of the console found it.</span></li>
+        <li><b>giveitaway.ca was taken</b><span>Then the new domain kept pointing at old DNS records. Domains: humbling.</span></li>
+        <li><b>email links to nowhere</b><span>Sign-up confirmation emails sent brand-new users to <code>localhost</code>.</span></li>
+        <li><b>the haunted banner</b><span>"Payments aren't live yet" came back from the dead. Twice.</span></li>
+        <li><b>cloud can't reach the cloud</b><span>Tonight's twist: my AI build box couldn't push to Netlify, so I linked GitHub in four clicks instead.</span></li>
+      </ul>
+    </section>
+
+    <section class="band band-teal" aria-labelledby="learn-h">
+      <h2 id="learn-h" class="h2">what I learned about AI</h2>
+      <ol class="takes">
+        <li><b>AI is a power tool, not a personality.</b> Taste, ethics, and people still come first.</li>
+        <li><b>Ship it scrappy, then polish.</b> My busiest app is still one HTML file, and neighbours use it every week.</li>
+        <li><b>The bugs are the curriculum.</b> Every blank screen taught me more than a tutorial.</li>
+        <li><b>Write it down.</b> Skills, dev diaries, and project notes make tomorrow's AI smarter than today's.</li>
+        <li><b>Joy is a valid requirement.</b> If it doesn't make someone smile, why build it?</li>
+      </ol>
+    </section>
+
+    <section class="band band-white home-end" aria-labelledby="end-h">
+      <h2 id="end-h" class="h2">messy counts too</h2>
+      <p class="lede">Not everything went in the jar shiny. Some of it went in sticky, late, or half-done. Love yourself through the whole beautiful, messy year.</p>
+      <div class="row">
+        <a class="btn btn-big" href="#keds">▶ play my wrapped</a>
+        <a class="btn btn-big btn-teal" href="#make">make your jar</a>
+        <a class="btn btn-big" href="#shelf">see the shelf</a>
+      </div>
+    </section>
+  </section>
+
   <!-- story deck (Keds' year, or a visitor's AI-wrapped year) -->
   <section id="deck-view" class="view" aria-label="Wrapped story" hidden>
     <div class="deck-wrap">
@@ -72,7 +142,7 @@
     <div class="make">
       <p class="chip">your turn</p>
       <h1 id="make-h" class="h1">wrap your year in a jar</h1>
-      <p class="lede">Drop in the moments you're proud of, big or tiny. AI turns them into your own 2026 Wrapped, in jamjar style.</p>
+      <p class="lede">Drop in the moments you're proud of, big or tiny. Add your stats, pick a vibe, and AI wraps it for you.</p>
 
       <form id="make-form" novalidate>
         <div class="field-row">
@@ -111,7 +181,7 @@
 
         <fieldset class="field">
           <legend>Pick your vibe</legend>
-          <p class="help">It changes your colours, effects, and how AI writes your story.</p>
+          <p class="help">Your colours, your effects, your voice. AI wraps it all up for you.</p>
           <div class="vibes" id="vibes"></div>
           <div class="custom-vibe" id="custom-vibe" hidden>
             <label for="f-vibe">Describe your vibe</label>
@@ -119,7 +189,7 @@
               <input id="f-vibe" maxlength="100" autocomplete="off" placeholder="e.g. cozy cabin at midnight, hot chocolate, fuzzy socks">
               <button type="button" class="btn btn-teal" id="design-vibe">design it</button>
             </div>
-            <p class="help">AI picks your colours, effect, and writing voice. Every colour pair gets a readability check.</p>
+            <p class="help">Tell AI the mood; it mixes your colours, effect, and voice. Every colour pair gets a readability check.</p>
             <div class="vibe-preview" id="vibe-preview" aria-live="polite"></div>
           </div>
         </fieldset>

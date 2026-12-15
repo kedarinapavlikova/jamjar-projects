@@ -19,7 +19,10 @@
     { c: C.butter, kicker: "most replayed", stat: "39", big: "recipes on thetreatlife", line: "My grandmas and mom share recipes and treats with me, and I want to keep the sharing going. Treats are a love language. (Still a work in progress!)", link: ["get baking", "https://jamjarprojects.netlify.app/treatlife/"] },
     { c: C.hot, kicker: "small but mighty", big: "bravery jar", line: "Inspired by a kids' anxiety tool: a jar to log brave moments, big and small. Doing the scary thing deserves to be counted, and littles can SEE their brave things pile up.", link: ["try the demo", "https://bravery-jar.netlify.app/"] },
     { c: C.teal, kicker: "the plot twist", big: "a wedding website", line: "Built in an afternoon with Claude and the Netlify MCP. You don't get to see this one. Mind ya business!" },
-    { c: C.white, kicker: "by the numbers", big: "zero to shipped", list: [["AI tools in January", "0"], ["things shipped", "8"], ["weekly work automations", "12"], ["Claude skills", "30+"], ["recipes", "39"], ["em dashes used", "0"]] },
+    { c: C.white, kicker: "by the numbers", big: "zero to shipped", list: [["AI tools in January", "0"], ["things shipped", "8"], ["lines of code added", "37,757"], ["lines deleted", "12,053"], ["commits", "183"], ["em dashes used", "0"]] },
+    { c: C.butter, kicker: "fun fact", stat: "4,475", big: "lines in one html file", line: "GiveItAway runs real neighbour swaps from a single index.html. No framework. No regrets. Okay, a few regrets." },
+    { c: C.hot, kicker: "curveballs", big: "the bugs were the curriculum", line: "A typo that blanked every listing. A domain that was already taken. Sign-up emails sent to localhost. A banner that came back from the dead, twice." },
+    { c: C.teal, kicker: "what I learned", big: "ai is a power tool, not a personality", line: "Ship it scrappy, then polish. Write it down. Joy is a valid requirement. Taste, ethics, and people still come first." },
     { c: C.lime, kicker: "top genres", big: "my 2026 sound", rank: ["joy", "movement", "realness"], line: "Aura: bubblegum momentum." },
     { c: C.blush, kicker: "the fine print", big: "messy counts too", line: "Not everything went in the jar shiny. Some of it went in sticky, late, or half-done. Love yourself through the whole beautiful, messy year." },
     { c: C.butter, kicker: "your turn", big: "what's in your jar?", line: "Type a few moments from your year, add your stats, pick a vibe. AI wraps it all into your own story.", cta: true, counter: true }
@@ -529,13 +532,23 @@
     try { const blob = await toBlob(await ogImage(jar)); await fetch(`/api/jars/${slug}/og`, { method: "POST", headers: { "content-type": "image/png" }, body: blob }); } catch { /* preview falls back to the default image */ }
   }
 
+  function renderTimeline() {
+    const tl = $("#timeline"); if (tl.childElementCount) return;
+    KEDS.filter((s) => s.big && s.line && !s.cta && !s.list && !s.rank && !["2026 wrapped", "the fine print", "what I learned", "fun fact", "curveballs"].includes(s.kicker)).forEach((s) => {
+      const li = el("li"); li.style.setProperty("--c", s.c);
+      li.append(el("p", "chip", s.kicker), el("h3", "h3", s.stat ? `${s.stat} ${s.big}` : s.big), el("p", null, s.line));
+      if (s.link) { const a = el("a", "btn", s.link[0]); a.href = s.link[1]; a.target = "_blank"; a.rel = "noopener"; a.append(el("span", "sr-only", " (opens in a new tab)")); li.append(a); }
+      tl.append(li);
+    });
+  }
+
   // ---------- routing ----------
-  views.shelf = $("#shelf-view");
+  views.shelf = $("#shelf-view"); views.home = $("#home-view");
   function setView(name) {
     window.scrollTo(0, 0);
-    views.deck.hidden = name !== "deck"; views.make.hidden = name !== "make"; views.shelf.hidden = name !== "shelf";
+    views.deck.hidden = name !== "deck"; views.make.hidden = name !== "make"; views.shelf.hidden = name !== "shelf"; views.home.hidden = name !== "home";
     document.querySelectorAll(".tabs a").forEach((a) => {
-      const on = (a.dataset.view === name) || (a.dataset.view === "keds" && name === "deck" && deckKind === "keds");
+      const on = (a.dataset.view === name) || (a.dataset.view === "home" && name === "deck" && deckKind === "keds");
       on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
     });
   }
@@ -572,6 +585,7 @@
     if (h === "#make") { applyVibe((form.querySelector("input[name=vibe]:checked") || {}).value, customTheme); }
     else applyVibe("classic");
     if (h === "#make") { setView("make"); $("#make-h").focus?.({ preventScroll: true }); return; }
+    if (h === "" || h === "#" || h === "#home") { setView("home"); renderTimeline(); return; }
     if (h === "#shelf") { setView("shelf"); $("#shelf-h").focus?.({ preventScroll: true }); renderShelf(); return; }
     if (deckKind !== "keds" || !slidesEl.childElementCount) loadDeck(KEDS, "keds");
     setView("deck");
