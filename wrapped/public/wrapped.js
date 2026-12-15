@@ -22,7 +22,7 @@
     { c: C.white, kicker: "by the numbers", big: "zero to shipped", list: [["AI tools in January", "0"], ["things shipped", "8"], ["lines of code added", "37,757"], ["lines deleted", "12,053"], ["commits", "183"], ["em dashes used", "0"]] },
     { c: C.butter, kicker: "fun fact", stat: "4,475", big: "lines in one html file", line: "GiveItAway runs real neighbour swaps from a single index.html. No framework. No regrets. Okay, a few regrets." },
     { c: C.hot, kicker: "curveballs", big: "the bugs were the curriculum", line: "A typo that blanked every listing. A domain that was already taken. Sign-up emails sent to localhost. A banner that came back from the dead, twice." },
-    { c: C.teal, kicker: "what I learned", big: "ai is a power tool, not a personality", line: "Ship it scrappy, then polish. Write it down. Joy is a valid requirement. Taste, ethics, and people still come first." },
+    { c: C.teal, kicker: "hot take", big: "ai creators are creators", line: "There's room for both. AI lowers the friction, so more people finally act on ideas they've dreamed about for years. Like any tech, it's only as good as its users and regulators." },
     { c: C.lime, kicker: "top genres", big: "my 2026 sound", rank: ["joy", "movement", "realness"], line: "Aura: bubblegum momentum." },
     { c: C.blush, kicker: "the fine print", big: "messy counts too", line: "Not everything went in the jar shiny. Some of it went in sticky, late, or half-done. Love yourself through the whole beautiful, messy year." },
     { c: C.butter, kicker: "your turn", big: "what's in your jar?", line: "Type a few moments from your year, add your stats, pick a vibe. AI wraps it all into your own story.", cta: true, counter: true }
@@ -534,7 +534,7 @@
 
   function renderTimeline() {
     const tl = $("#timeline"); if (tl.childElementCount) return;
-    KEDS.filter((s) => s.big && s.line && !s.cta && !s.list && !s.rank && !["2026 wrapped", "the fine print", "what I learned", "fun fact", "curveballs"].includes(s.kicker)).forEach((s) => {
+    KEDS.filter((s) => s.big && s.line && !s.cta && !s.list && !s.rank && !["2026 wrapped", "the fine print", "hot take", "fun fact", "curveballs"].includes(s.kicker)).forEach((s) => {
       const li = el("li"); li.style.setProperty("--c", s.c);
       li.append(el("p", "chip", s.kicker), el("h3", "h3", s.stat ? `${s.stat} ${s.big}` : s.big), el("p", null, s.line));
       if (s.link) { const a = el("a", "btn", s.link[0]); a.href = s.link[1]; a.target = "_blank"; a.rel = "noopener"; a.append(el("span", "sr-only", " (opens in a new tab)")); li.append(a); }
