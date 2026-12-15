@@ -40,6 +40,14 @@ main{flex:1;outline:none}
 .bars li.now{background:linear-gradient(90deg,var(--ink) 0 100%);}
 .jar-meter{position:absolute;top:26px;right:14px;z-index:3}
 #jam{transition:y .6s cubic-bezier(.2,.8,.2,1)}
+#candies .drop{animation:candy-drop .7s cubic-bezier(.3,1.4,.5,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes candy-drop{0%{transform:translateY(-34px) scale(.6);opacity:0}55%{opacity:1}75%{transform:translateY(1.5px) scaleY(.85)}100%{transform:none}}
+#lid{transform-box:fill-box;transform-origin:center;transform:translateY(-3px) rotate(-14deg);transition:transform .3s ease}
+.jar-meter.sealed #lid{transform:none}
+.jar-meter.twist #lid{animation:lid-twist .9s cubic-bezier(.3,1.3,.5,1) both}
+.jar-meter.twist svg{animation:jar-wiggle .5s .85s ease-out both}
+@keyframes lid-twist{0%{transform:translateY(-3px) rotate(-14deg)}35%{transform:translateY(-1px) rotate(25deg)}65%{transform:translateY(0) rotate(-12deg)}100%{transform:none}}
+@keyframes jar-wiggle{0%,100%{transform:none}30%{transform:rotate(-6deg) scale(1.08)}60%{transform:rotate(5deg) scale(1.08)}}
 .slides{position:absolute;inset:0}
 .slide{position:absolute;inset:0;padding:84px 28px 92px;display:flex;flex-direction:column;justify-content:center;gap:16px;background:var(--c,var(--blush))}
 .slide .kicker{align-self:flex-start;background:var(--white);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}

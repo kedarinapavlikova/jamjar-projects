@@ -92,6 +92,29 @@
     return n;
   }
 
+  // ---------- the jar meter: stats drop in like candies, the lid twists shut at the end ----------
+  const CANDY_SPOTS = [[15,47],[24,48],[33,47],[19,41],[29,41],[13,35],[24,35],[35,35],[19,29],[29,29],[14,23],[34,23]];
+  const CANDY_COLOURS = ["#2EC4C0", "#FFE680", "#E7FF73", "#FFFFFF", "#C93670", "#B9ECE9"];
+  const candiesOn = (s) => (s?.stat ? 1 : Array.isArray(s?.list) ? s.list.length : 0);
+  let candyCount = 0;
+  function fillCandies() {
+    const g = $("#candies"); if (!g) return;
+    const n = Math.min(CANDY_SPOTS.length, deck.slice(0, idx + 1).reduce((a, s) => a + candiesOn(s), 0));
+    const fresh = n > candyCount && candiesOn(deck[idx]) > 0;
+    const NS = "http://www.w3.org/2000/svg";
+    g.replaceChildren(...CANDY_SPOTS.slice(0, n).map(([x, y], i) => {
+      const c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", "3.6");
+      c.setAttribute("fill", CANDY_COLOURS[i % CANDY_COLOURS.length]); c.setAttribute("stroke", "#2A1033"); c.setAttribute("stroke-width", "1.2");
+      if (fresh && !reduce && i >= candyCount) { c.classList.add("drop"); c.style.animationDelay = `${(i - candyCount) * 90}ms`; }
+      return c;
+    }));
+    candyCount = n;
+    const meter = $(".jar-meter"), last = idx === deck.length - 1;
+    meter.classList.toggle("sealed", last);
+    meter.classList.toggle("twist", last && !reduce);
+  }
+
   function show(i, focus = true) {
     idx = Math.max(0, Math.min(deck.length - 1, i));
     slidesEl.replaceChildren(renderSlide(deck[idx], idx, deck.length));
@@ -101,13 +124,14 @@
     [...barsEl.children].forEach((b, j) => { b.className = j < idx ? "done" : j === idx ? "now done" : ""; });
     const level = 56 - Math.round(((idx + 1) / deck.length) * 42);
     jam.setAttribute("y", String(level));
+    fillCandies();
     prevBtn.disabled = idx === 0;
     nextBtn.disabled = idx === deck.length - 1;
     if (focus) $(".big", s)?.focus({ preventScroll: true });
   }
 
   function loadDeck(slides, kind) {
-    deck = slides; deckKind = kind; idx = 0; $("#shelf-now").hidden = true;
+    deck = slides; deckKind = kind; idx = 0; candyCount = 0; $("#shelf-now").hidden = true;
     barsEl.replaceChildren(...slides.map(() => el("li")));
     show(0, false);
   }
@@ -393,7 +417,7 @@
 
   const mine = new Set(JSON.parse(localStorage.getItem("mine") || sessionStorage.getItem("mine") || "[]"));
   const cache = {};
-  const LINES = ["putting your year in the jar…", "screwing the lid on tight…", "adding a little jam…", "counting the small wins too…", "almost ready to tip it out…"];
+  const LINES = ["putting your year in the jar…", "adding a little jam…", "dropping in the candies…", "counting the small wins too…", "screwing the lid on tight…", "almost ready to tip it out…", "still stirring: big years take a sec…"];
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     err.textContent = "";
@@ -410,7 +434,7 @@
     try {
       const res = await fetch("/api/wrap", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || data.error) throw new Error(res.status === 429 ? "Whoa, lots of jars at once. Wait a minute and try again." : data.error || "Something went sideways. Try again.");
+      if (!res.ok || data.error) throw new Error(res.status === 429 ? "Whoa, lots of jars at once. Wait a minute and try again." : data.error || "The jam got stuck. Try again in a sec; your moments are still here.");
       const jar = { name: data.name, word: data.word, vibe: data.vibe, theme: data.theme, jar_name: data.jar_name, headline: data.headline, slides: data.slides, stat_cards: data.stat_cards, top_three: data.top_three, aura: data.aura, silly_stat: data.silly_stat, love_note: data.love_note, next_jar: data.next_jar };
       sharePayload = b64e(JSON.stringify(jar));
       if (data.slug) {
@@ -421,7 +445,8 @@
       } else history.pushState(null, "", `#jar=${sharePayload}`);
       route();
     } catch (ex) {
-      err.textContent = ex.message; form.hidden = false; err.focus?.();
+      err.textContent = ex instanceof TypeError ? "The jam got stuck: check your connection and try again. Your moments are still here." : ex.message;
+      form.hidden = false; err.focus?.();
     } finally {
       clearInterval(ticker); go.disabled = false; loading.hidden = true;
     }
@@ -575,6 +600,9 @@
         current = { slug, own: mine.has(slug), on_shelf: !!jar.on_shelf, hearts: jar.hearts || 0 };
         sharePayload = null; showJar(jar); return;
       }
+      current = {}; applyVibe("classic"); document.title = "jar not found · a year in a jar";
+      loadDeck([{ c: C.butter, kicker: "oops", big: "this jar rolled away", line: "We couldn't find it. Check the link, or try again in a sec. Or fill a fresh one: it takes about a minute.", cta: true }], "missing");
+      setView("deck"); return;
     }
     if (h.startsWith("#jar=")) {
       try {
