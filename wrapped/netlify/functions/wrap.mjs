@@ -162,13 +162,13 @@ export default async (req) => {
       let slug = null;
       try {
         slug = randomBytes(8).toString("base64url").replace(/[^a-zA-Z0-9]/g, "").toLowerCase().slice(0, 10).padEnd(8, "0");
-        await getDatabase().sql`INSERT INTO jars (slug, name, jar_name, headline, aura, data)
-          VALUES (${slug}, ${jar.name}, ${jar.jar_name ?? null}, ${jar.headline ?? null}, ${jar.aura ?? null}, ${JSON.stringify(jar)}::jsonb)`;
+        await getDatabase().sql`INSERT INTO jars (slug, name, jar_name, headline, aura, data, on_shelf)
+          VALUES (${slug}, ${jar.name}, ${jar.jar_name ?? null}, ${jar.headline ?? null}, ${jar.aura ?? null}, ${JSON.stringify(jar)}::jsonb, ${body?.shelf === true})`;
       } catch (e) {
         console.error("jar save failed:", e?.message);
         slug = null;
       }
-      return json({ ...jar, slug, model: msg.model });
+      return json({ ...jar, slug, on_shelf: !!slug && body?.shelf === true, model: msg.model });
     } catch (e) {
       lastErr = e;
       console.error(`wrap failed on ${model}:`, e?.status, e?.message);

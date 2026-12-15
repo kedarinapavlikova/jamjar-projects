@@ -117,6 +117,7 @@
         <button class="tap tap-next" id="next" type="button" aria-label="Next card"><span aria-hidden="true">›</span></button>
       </div>
       <div class="under">
+        <button type="button" class="btn btn-pink" id="shelf-now" hidden>put it on the shelf</button>
         <button type="button" class="btn btn-save" id="save-card">save this card for stories</button>
         <p class="hint">Tap the arrows, or use ← → on your keyboard.</p>
       </div>
@@ -194,6 +195,7 @@
 
 
 
+        <label class="shelf-opt" for="f-shelf"><input type="checkbox" id="f-shelf"> <span><strong>Put my jar on the shelf</strong> so everyone can see it. You can also do this later.</span></label>
         <p class="error" id="form-error" role="alert"></p>
         <button class="btn btn-big" type="submit" id="go">fill my jar</button>
         <p class="fine">Your moments go to an AI model through Netlify AI Gateway to write your jar. We never save what you type. We save the finished jar so your share link works, and it only shows on the public shelf if you put it there.</p>

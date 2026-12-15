@@ -107,7 +107,7 @@
   }
 
   function loadDeck(slides, kind) {
-    deck = slides; deckKind = kind; idx = 0;
+    deck = slides; deckKind = kind; idx = 0; $("#shelf-now").hidden = true;
     barsEl.replaceChildren(...slides.map(() => el("li")));
     show(0, false);
   }
@@ -236,7 +236,8 @@
     try {
       const r = await fetch(`/api/jars/${current.slug}/shelf`, { method: "POST" });
       if (!r.ok) throw 0;
-      current.on_shelf = true; btn.textContent = "on the shelf! ✓";
+      current.on_shelf = true; if (cache[current.slug]) cache[current.slug].on_shelf = true;
+      for (const b of [btn, $("#shelf-now")]) { b.disabled = true; b.textContent = "on the shelf! ✓"; }
     } catch { btn.disabled = false; btn.textContent = "try again: put it on the shelf"; }
   }
   async function heart(slug, btn) {
@@ -390,7 +391,7 @@
   $("#f-vibe").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); designVibe(); } });
   $("#f-vibe").addEventListener("input", () => { customTheme = null; });
 
-  const mine = new Set(JSON.parse(sessionStorage.getItem("mine") || "[]"));
+  const mine = new Set(JSON.parse(localStorage.getItem("mine") || sessionStorage.getItem("mine") || "[]"));
   const cache = {};
   const LINES = ["putting your year in the jar…", "screwing the lid on tight…", "adding a little jam…", "counting the small wins too…", "almost ready to tip it out…"];
   form.addEventListener("submit", async (e) => {
@@ -403,7 +404,7 @@
     if (bad) { err.textContent = `Use a number for "${bad.label}" (like 12 or 300+).`; return; }
     const vibe = (form.querySelector("input[name=vibe]:checked") || {}).value || "classic";
     if (vibe === "custom" && !customTheme && !(await designVibe())) { err.textContent = "Design your vibe first, or pick one of the others."; return; }
-    const payload = { name: $("#f-name").value.trim(), word: $("#f-word").value.trim(), wins, stats, vibe, ...(vibe === "custom" ? { theme: { name: customTheme.name, emoji: customTheme.emoji, page: customTheme.bg, effect: customTheme.fx || "none", voice: customTheme.voice, cards: customTheme.cards.map(([bg, text]) => ({ bg, text })) } } : {}) };
+    const payload = { name: $("#f-name").value.trim(), word: $("#f-word").value.trim(), wins, stats, vibe, shelf: $("#f-shelf").checked, ...(vibe === "custom" ? { theme: { name: customTheme.name, emoji: customTheme.emoji, page: customTheme.bg, effect: customTheme.fx || "none", voice: customTheme.voice, cards: customTheme.cards.map(([bg, text]) => ({ bg, text })) } } : {}) };
     go.disabled = true; form.hidden = true; loading.hidden = false;
     let li = 0; const ticker = setInterval(() => { $("#loading-line").textContent = LINES[++li % LINES.length]; }, 2200);
     try {
@@ -413,8 +414,8 @@
       const jar = { name: data.name, word: data.word, vibe: data.vibe, theme: data.theme, jar_name: data.jar_name, headline: data.headline, slides: data.slides, stat_cards: data.stat_cards, top_three: data.top_three, aura: data.aura, silly_stat: data.silly_stat, love_note: data.love_note, next_jar: data.next_jar };
       sharePayload = b64e(JSON.stringify(jar));
       if (data.slug) {
-        mine.add(data.slug); sessionStorage.setItem("mine", JSON.stringify([...mine]));
-        cache[data.slug] = { ...jar, slug: data.slug, on_shelf: false, hearts: 0 };
+        mine.add(data.slug); localStorage.setItem("mine", JSON.stringify([...mine].slice(-50)));
+        cache[data.slug] = { ...jar, slug: data.slug, on_shelf: !!data.on_shelf, hearts: 0 };
         uploadOg(data.slug, jar);
         history.pushState(null, "", `#j=${data.slug}`);
       } else history.pushState(null, "", `#jar=${sharePayload}`);
@@ -528,6 +529,7 @@
     finally { btn.disabled = false; setTimeout(() => { btn.textContent = label; }, 2500); }
   }
   $("#save-card").addEventListener("click", (e) => saveCard(e.currentTarget));
+  $("#shelf-now").addEventListener("click", (e) => shelve(e.currentTarget));
   async function uploadOg(slug, jar) {
     try { const blob = await toBlob(await ogImage(jar)); await fetch(`/api/jars/${slug}/og`, { method: "POST", headers: { "content-type": "image/png" }, body: blob }); } catch { /* preview falls back to the default image */ }
   }
@@ -555,6 +557,7 @@
   function showJar(jar) {
     applyVibe(jar.vibe, jar.theme);
     loadDeck(jarToSlides(jar), "yours"); setView("deck");
+    const sn = $("#shelf-now"); sn.hidden = !(current.slug && current.own && !current.on_shelf); sn.disabled = false; sn.textContent = "put it on the shelf";
     document.title = `${str(jar.name, 40) || "my"} 2026 wrapped · a year in a jar`;
     $(".big", slidesEl)?.focus({ preventScroll: true });
   }
