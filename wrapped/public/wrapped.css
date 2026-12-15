@@ -268,3 +268,9 @@ code{font-size:.9em;background:rgba(42,16,51,.08);padding:1px 6px;border-radius:
 .shelf-opt{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;margin:8px 0 4px;border:2px solid var(--ink);border-radius:16px;background:var(--butter);cursor:pointer;min-height:44px}
 .shelf-opt input{width:24px;height:24px;margin:2px 0 0;flex:none;accent-color:var(--ink)}
 .shelf-opt:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+.home-hero{position:relative}
+.polaroid{margin:8px 12px 0 0;align-self:flex-end;order:1;width:150px;background:var(--white);padding:8px 8px 6px;border:3px solid var(--ink);border-radius:6px;transform:rotate(4deg);box-shadow:6px 6px 0 var(--ink)}
+.polaroid img{display:block;width:100%;height:auto;border-radius:2px}
+.polaroid figcaption{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:600;font-size:15px;text-align:center;padding-top:6px;line-height:1.2}
+@media (min-width:760px){.polaroid{position:absolute;right:28px;top:20px;width:210px}.home-hero .lede{max-width:calc(100% - 270px)}}
+.xo{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(34px,6vw,52px);color:var(--pink-title);transform:rotate(-4deg);margin:12px 0 0 8px}

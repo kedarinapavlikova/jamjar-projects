@@ -39,6 +39,10 @@
   <!-- landing: Keds' year at a glance -->
   <section id="home-view" class="view home" aria-labelledby="home-h" hidden>
     <div class="home-hero">
+      <figure class="polaroid">
+        <img src="/keds-pre-ai.webp" width="360" height="508" alt="Keddy's school photo: glasses, highlights, big grin, and a sparkly star tank top" decoding="async">
+        <figcaption>me, pre-AI. very pre-AI.</figcaption>
+      </figure>
       <p class="chip">2026 wrapped</p>
       <h1 id="home-h" class="h1" tabindex="-1">keds' year in a jar</h1>
       <p class="lede">From zero AI in January to eight shipped projects by December. Here's everything that went in the jar, including the sticky bits.</p>
@@ -93,6 +97,16 @@
       </ol>
     </section>
 
+    <section class="band band-butter" aria-labelledby="hood-h">
+      <h2 id="hood-h" class="h2">under the hood</h2>
+      <p class="sub it">Small app, real plumbing. All on Netlify:</p>
+      <ul class="cards-3">
+        <li><b>ai gateway writes your jar</b><span>Your moments go through Netlify AI Gateway to Claude Sonnet 5.5, which returns a structured jar, never free text. If Sonnet stumbles, Haiku 5.5 steps in. Zero API keys in my code.</span></li>
+        <li><b>ai gateway designs your vibe</b><span>Describe a mood and AI mixes the palette, effect, and voice. Every colour pair gets a contrast check before it reaches your screen, so AI can't ship unreadable text.</span></li>
+        <li><b>netlify database keeps it</b><span>Netlify Database stores the finished jar (never what you typed) for short share links, the opt-in shelf, hearts, and each jar's own link-preview image.</span></li>
+      </ul>
+    </section>
+
     <section class="band band-white home-end" aria-labelledby="end-h">
       <h2 id="end-h" class="h2">messy counts too</h2>
       <p class="lede">Not everything went in the jar shiny. Some of it went in sticky, late, or half-done. Love yourself through the whole beautiful, messy year.</p>
@@ -101,6 +115,7 @@
         <a class="btn btn-big btn-teal" href="#make">make your jar</a>
         <a class="btn btn-big" href="#shelf">see the shelf</a>
       </div>
+      <p class="xo">xo, keds</p>
     </section>
   </section>
 
